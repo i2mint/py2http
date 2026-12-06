@@ -163,12 +163,18 @@ def mk_route(func, **configs):
             except (DataError, AuthorizationError, InputError) as error:
                 # A client's mistake: INFO, with the traceback only when debugging.
                 logger.info(
-                    "%s %s: %s: %s", http_method.upper(), path, type(error).__name__, error,
+                    "%s %s: %s: %s",
+                    http_method.upper(),
+                    path,
+                    type(error).__name__,
+                    error,
                     exc_info=logger.isEnabledFor(logging.DEBUG),
                 )
                 return error_handler(error)
             except Exception as error:
-                logger.exception(error)  # the traceback, at ERROR: surfaces without configuration
+                logger.exception(
+                    error
+                )  # the traceback, at ERROR: surfaces without configuration
                 return error_handler(error)
 
         return handle_request

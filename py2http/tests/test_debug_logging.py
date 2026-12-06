@@ -50,7 +50,11 @@ def test_capturing_at_debug_shows_the_dispatch_lines(caplog):
 def test_a_client_error_is_info_and_gets_its_traceback_only_at_debug(caplog):
     with caplog.at_level(logging.INFO, logger="py2http"):
         call_wsgi(_app(bad), "/bad", {})
-    [record] = [r for r in caplog.records if r.name == "py2http.service" and r.levelno == logging.INFO]
+    [record] = [
+        r
+        for r in caplog.records
+        if r.name == "py2http.service" and r.levelno == logging.INFO
+    ]
     assert "InputError: nope" in record.getMessage() and not record.exc_info
     caplog.clear()
     with caplog.at_level(logging.DEBUG, logger="py2http"):
@@ -58,7 +62,9 @@ def test_a_client_error_is_info_and_gets_its_traceback_only_at_debug(caplog):
     assert any(r.levelno == logging.INFO and r.exc_info for r in caplog.records)
 
 
-def test_a_server_error_is_logged_with_its_traceback_at_error_level_and_never_printed(caplog, capsys):
+def test_a_server_error_is_logged_with_its_traceback_at_error_level_and_never_printed(
+    caplog, capsys
+):
     call_wsgi(_app(boom), "/boom", {})
     errors = [r for r in caplog.records if r.levelno == logging.ERROR]
     assert errors and errors[0].exc_info
@@ -88,10 +94,18 @@ def test_enable_debug_writes_the_dispatch_lines_to_its_handler():
     assert any(m.startswith("Handling POST /ok") for m in records)
 
 
-@pytest.mark.parametrize("value,level", [
-    ("1", logging.DEBUG), ("true", logging.DEBUG), ("INFO", logging.INFO), ("warning", logging.WARNING),
-    ("", None), ("nonsense", None), (None, None),
-])
+@pytest.mark.parametrize(
+    "value,level",
+    [
+        ("1", logging.DEBUG),
+        ("true", logging.DEBUG),
+        ("INFO", logging.INFO),
+        ("warning", logging.WARNING),
+        ("", None),
+        ("nonsense", None),
+        (None, None),
+    ],
+)
 def test_the_environment_switch_reads_a_flag_or_a_level_name(value, level):
     env = {} if value is None else {logs.DEBUG_ENV: value}
     assert logs._level_from_env(env.get(logs.DEBUG_ENV)) == level

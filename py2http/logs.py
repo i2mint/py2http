@@ -26,7 +26,14 @@ from __future__ import annotations
 import logging
 import os
 
-__all__ = ["DEBUG_ENV", "LOGGER_NAME", "disable_debug", "enable_debug", "enable_debug_from_env", "get_logger"]
+__all__ = [
+    "DEBUG_ENV",
+    "LOGGER_NAME",
+    "disable_debug",
+    "enable_debug",
+    "enable_debug_from_env",
+    "get_logger",
+]
 
 LOGGER_NAME = "py2http"
 #: Environment variable that switches debug logging on at import: ``1``/``true``/``yes`` or a level name.
@@ -41,7 +48,9 @@ def get_logger(suffix: str | None = None) -> logging.Logger:
     return logging.getLogger(f"{LOGGER_NAME}.{suffix}" if suffix else LOGGER_NAME)
 
 
-def enable_debug(level: int = logging.DEBUG, *, handler: logging.Handler | None = None) -> None:
+def enable_debug(
+    level: int = logging.DEBUG, *, handler: logging.Handler | None = None
+) -> None:
     """Turn py2http's logging on at ``level``, writing to ``handler`` (default: a stderr stream handler).
 
     Idempotent: calling it again replaces the handler it installed before.
@@ -50,7 +59,9 @@ def enable_debug(level: int = logging.DEBUG, *, handler: logging.Handler | None 
     logger = get_logger()
     handler = handler or logging.StreamHandler()
     if handler.formatter is None:
-        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+        handler.setFormatter(
+            logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+        )
     logger.addHandler(handler)
     logger.setLevel(level)
     _installed["handler"] = handler
