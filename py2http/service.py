@@ -26,7 +26,6 @@ from types import FunctionType
 import logging
 import os
 from bottle import Bottle, run as run_bottle
-import traceback
 from swagger_ui import api_doc
 from i2 import name_of_obj
 from i2.errors import InputError, DataError, AuthorizationError
@@ -34,6 +33,7 @@ from i2 import Sig
 
 from py2http.bottle_plugins import CorsPlugin, OPTIONS
 from py2http.flask_plugins import check_flask_plugins, mk_auth_hook, mk_cors_hook
+from py2http.logs import get_logger
 from py2http.config import mk_config, FLASK, AIOHTTP, BOTTLE
 from py2http.default_configs import (
     default_configs,
@@ -135,7 +135,7 @@ def mk_route(func, **configs):
         output_mapper=config_for("output_mapper"),
     )
     header_inputs = config_for("header_inputs", type=dict)
-    logger = config_for("logger")
+    logger = config_for("logger") or get_logger("service")
 
     exclude_request_keys = header_inputs.keys()
     request_schema = getattr(input_mapper, "request_schema", None)
@@ -157,26 +157,18 @@ def mk_route(func, **configs):
 
     def handle_error(func):
         def handle_request(req):
-            if logger:
-                logger.debug(f"Handling {http_method.upper()} {path}")
+            logger.debug(f"Handling {http_method.upper()} {path}")
             try:
                 return func(req)
             except (DataError, AuthorizationError, InputError) as error:
-                if logger:
-                    level = (
-                        logging.INFO
-                        if logger.getEffectiveLevel() >= logging.INFO
-                        else logging.DEBUG
-                    )
-                    exc_info = level == logging.DEBUG
-                    logger.log(level, traceback.format_exc(), exc_info=exc_info)
-                else:
-                    print(traceback.format_exc())
+                # A client's mistake: INFO, with the traceback only when debugging.
+                logger.info(
+                    "%s %s: %s: %s", http_method.upper(), path, type(error).__name__, error,
+                    exc_info=logger.isEnabledFor(logging.DEBUG),
+                )
                 return error_handler(error)
             except Exception as error:
-                print(traceback.format_exc())
-                if logger:
-                    logger.exception(error)
+                logger.exception(error)  # the traceback, at ERROR: surfaces without configuration
                 return error_handler(error)
 
         return handle_request

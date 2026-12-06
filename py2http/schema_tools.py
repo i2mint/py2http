@@ -10,6 +10,10 @@ from inspect import signature, Signature, Parameter
 from typing import Any, _TypedDictMeta, T_co, Union, _GenericAlias
 from i2.errors import InputError
 
+from py2http.logs import get_logger
+
+logger = get_logger("schema")
+
 try:
     from i2 import is_placeholder_default
 except (
@@ -223,7 +227,7 @@ def mk_output_schema_from_func(func):
     result = {}
     sig = signature(func)
     output_type = sig.return_annotation
-    # print(f'output_type: {output_type}')  # TODO: Remove: Use conditional logging instead
+    logger.debug("output_type: %s", output_type)
     if output_type in [Signature.empty, Any]:
         return {}
     if isinstance(output_type, _TypedDictMeta):
