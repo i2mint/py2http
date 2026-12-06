@@ -18,6 +18,7 @@
    default_configs
    diagnosis
    flask_plugins
+   logs
    middleware
    obj_dispatch
    openapi_utils

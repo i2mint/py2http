@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html :class="{ 'dark' : darkMode === true }" data-content_root="../" lang="en" x-data="{ darkMode: $persist(window.matchMedia('(prefers-color-scheme: dark)').matches), activeSection: ''}">
+<head>
+<script>
+    (function () {
+      // Set initial color scheme
+      if ((localStorage.getItem("_x_darkMode") === "true") || (window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+
+      // Watch for media preference changes
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        localStorage.setItem("_x_darkMode", event.matches);
+        document.documentElement.classList.toggle("dark", event.matches);
+      });
+    })();
+  </script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#030711" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="py2http.logs.html.md" rel="alternate" type="text/markdown"/>
+<link href="../llms.txt" rel="describedby" type="text/markdown"/>
+<link href="py2http.logs.html.md" rel="alternate" type="text/markdown"/>
+<link href="llms.txt" rel="describedby"/>
+<title>py2http.logs | Py2http</title>
+<meta content="py2http.logs | Py2http" property="og:title"/>
+<meta content="py2http.logs | Py2http" name="twitter:title"/>
+<link href="../_static/pygments.css?v=d75fae25" rel="stylesheet" type="text/css"/>
+<link href="../_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="../_static/sphinx_autodoc_typehints.css?v=057ac668" rel="stylesheet" type="text/css"/>
+<link href="../_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="../_static/epythet.css?v=681d3bae" rel="stylesheet" type="text/css"/>
+<link href="../search.html" rel="search" title="Search"/>
+<link href="../genindex.html" rel="index" title="Index"/>
+<link href="py2http.middleware.html" rel="next" title="py2http.middleware"/>
+<link href="py2http.flask_plugins.html" rel="prev" title="py2http.flask_plugins"/>
+</head>
+<body :class="{ 'overflow-hidden': showSidebar }" class="min-h-screen font-sans antialiased bg-background text-foreground" x-data="{ showSidebar: false, showScrollTop: false }">
+<div @click.self="showSidebar = false" class="fixed inset-0 z-50 overflow-hidden bg-background/80 backdrop-blur-sm md:hidden" x-cloak="" x-show="showSidebar"></div><div class="relative flex flex-col min-h-screen" id="page"><a class="absolute top-0 left-0 z-[100] block bg-background p-4 text-xl transition -translate-x-full opacity-0 focus:translate-x-0 focus:opacity-100" href="#content">
+      Skip to content
+    </a><header class="sticky top-0 z-40 w-full border-b shadow-xs border-border bg-background/90 backdrop-blur"><div class="container flex items-center h-14">
+<div class="hidden mr-4 md:flex">
+<a class="flex items-center mr-6" href="../index.html"><span class="hidden font-bold sm:inline-block text-clip whitespace-nowrap">Py2http</span>
+</a><nav class="flex items-center gap-6 text-sm font-medium">
+<a class="transition-colors hover:text-foreground/80 text-foreground/60" href="https://github.com/i2mint/py2http" rel="noopener nofollow">GitHub</a>
+</nav></div><button @click="showSidebar = true" class="inline-flex items-center justify-center h-10 px-0 py-2 mr-2 text-base font-medium transition-colors rounded-md hover:text-accent-foreground hover:bg-transparent md:hidden" type="button">
+<svg aria-hidden="true" fill="currentColor" height="24" viewbox="0 96 960 960" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M152.587 825.087q-19.152 0-32.326-13.174t-13.174-32.326q0-19.152 13.174-32.326t32.326-13.174h440q19.152 0 32.326 13.174t13.174 32.326q0 19.152-13.174 32.326t-32.326 13.174h-440Zm0-203.587q-19.152 0-32.326-13.174T107.087 576q0-19.152 13.174-32.326t32.326-13.174h320q19.152 0 32.326 13.174T518.087 576q0 19.152-13.174 32.326T472.587 621.5h-320Zm0-203.587q-19.152 0-32.326-13.174t-13.174-32.326q0-19.152 13.174-32.326t32.326-13.174h440q19.152 0 32.326 13.174t13.174 32.326q0 19.152-13.174 32.326t-32.326 13.174h-440ZM708.913 576l112.174 112.174q12.674 12.674 12.674 31.826t-12.674 31.826Q808.413 764.5 789.261 764.5t-31.826-12.674l-144-144Q600 594.391 600 576t13.435-31.826l144-144q12.674-12.674 31.826-12.674t31.826 12.674q12.674 12.674 12.674 31.826t-12.674 31.826L708.913 576Z"></path>
+</svg>
+<span class="sr-only">Toggle navigation menu</span>
+</button>
+<div class="flex items-center justify-between flex-1 gap-2 sm:gap-4 md:justify-end">
+<div class="flex-1 w-full md:w-auto md:flex-none"><form @keydown.k.window.meta="$refs.search.focus()" action="../search.html" class="relative flex items-center group" id="searchbox" method="get">
+<input aria-label="Search the docs" class="inline-flex items-center font-medium transition-colors bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background border border-input hover:bg-accent focus:bg-accent hover:text-accent-foreground focus:text-accent-foreground hover:placeholder-accent-foreground py-2 px-4 relative h-9 w-full justify-start rounded-[0.5rem] text-sm text-muted-foreground sm:pr-12 md:w-40 lg:w-64" id="search-input" name="q" placeholder="Search ..." type="search" x-ref="search"/>
+<kbd class="pointer-events-none absolute right-1.5 top-2 hidden h-5 select-none text-muted-foreground items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex group-hover:bg-accent group-hover:text-accent-foreground">
+<span class="text-xs">⌘</span>
+    K
+  </kbd>
+</form>
+</div>
+<nav class="flex items-center gap-1">
+<button @click="darkMode = !darkMode" class="relative inline-flex items-center justify-center px-0 text-sm font-medium transition-colors rounded-md hover:bg-accent hover:text-accent-foreground h-9 w-9" title="Toggle color scheme" type="button">
+<svg class="absolute transition-all scale-100 rotate-0 dark:-rotate-90 dark:scale-0" fill="currentColor" height="16" viewbox="0 96 960 960" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M480 685q45.456 0 77.228-31.772Q589 621.456 589 576q0-45.456-31.772-77.228Q525.456 467 480 467q-45.456 0-77.228 31.772Q371 530.544 371 576q0 45.456 31.772 77.228Q434.544 685 480 685Zm0 91q-83 0-141.5-58.5T280 576q0-83 58.5-141.5T480 376q83 0 141.5 58.5T680 576q0 83-58.5 141.5T480 776ZM80 621.5q-19.152 0-32.326-13.174T34.5 576q0-19.152 13.174-32.326T80 530.5h80q19.152 0 32.326 13.174T205.5 576q0 19.152-13.174 32.326T160 621.5H80Zm720 0q-19.152 0-32.326-13.174T754.5 576q0-19.152 13.174-32.326T800 530.5h80q19.152 0 32.326 13.174T925.5 576q0 19.152-13.174 32.326T880 621.5h-80Zm-320-320q-19.152 0-32.326-13.174T434.5 256v-80q0-19.152 13.174-32.326T480 130.5q19.152 0 32.326 13.174T525.5 176v80q0 19.152-13.174 32.326T480 301.5Zm0 720q-19.152 0-32.326-13.17Q434.5 995.152 434.5 976v-80q0-19.152 13.174-32.326T480 850.5q19.152 0 32.326 13.174T525.5 896v80q0 19.152-13.174 32.33-13.174 13.17-32.326 13.17ZM222.174 382.065l-43-42Q165.5 327.391 166 308.239t13.174-33.065q13.435-13.674 32.587-13.674t32.065 13.674l42.239 43q12.674 13.435 12.555 31.706-.12 18.272-12.555 31.946-12.674 13.674-31.445 13.413-18.772-.261-32.446-13.174Zm494 494.761-42.239-43q-12.674-13.435-12.674-32.087t12.674-31.565Q686.609 756.5 705.38 757q18.772.5 32.446 13.174l43 41.761Q794.5 824.609 794 843.761t-13.174 33.065Q767.391 890.5 748.239 890.5t-32.065-13.674Zm-42-494.761Q660.5 369.391 661 350.62q.5-18.772 13.174-32.446l41.761-43Q728.609 261.5 747.761 262t33.065 13.174q13.674 13.435 13.674 32.587t-13.674 32.065l-43 42.239q-13.435 12.674-31.706 12.555-18.272-.12-31.946-12.555Zm-495 494.761Q165.5 863.391 165.5 844.239t13.674-32.065l43-42.239q13.435-12.674 32.087-12.674t31.565 12.674Q299.5 782.609 299 801.38q-.5 18.772-13.174 32.446l-41.761 43Q231.391 890.5 212.239 890t-33.065-13.174ZM480 576Z"></path>
+</svg>
+<svg class="absolute transition-all scale-0 rotate-90 dark:rotate-0 dark:scale-100" fill="currentColor" height="16" viewbox="0 96 960 960" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M480 936q-151 0-255.5-104.5T120 576q0-138 90-239.5T440 218q25-3 39 18t-1 44q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q21-14 43-1.5t19 39.5q-14 138-117.5 229T480 936Zm0-80q88 0 158-48.5T740 681q-20 5-40 8t-40 3q-123 0-209.5-86.5T364 396q0-20 3-40t8-40q-78 32-126.5 102T200 576q0 116 82 198t198 82Zm-10-270Z"></path>
+</svg>
+</button>
+</nav>
+</div>
+</div>
+</header>
+<div class="flex-1"><div class="container md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10"><aside :aria-hidden="!showSidebar" :class="{ 'translate-x-0': showSidebar }" class="fixed inset-y-0 left-0 md:top-14 z-50 md:z-30 bg-background md:bg-transparent transition-all duration-100 -translate-x-full md:translate-x-0 ml-0 p-6 md:p-0 md:-ml-2 md:h-[calc(100vh-3.5rem)] w-5/6 md:w-full overflow-y-auto border-r border-border md:sticky" id="left-sidebar">
+<a class="justify-start text-sm md:!hidden bg-background" href="../index.html"><span class="font-bold text-clip whitespace-nowrap">Py2http</span>
+</a>
+<div class="relative overflow-hidden md:overflow-auto my-4 md:my-0">
+<div class="overflow-y-auto h-full w-full relative pr-6"><nav class="flex md:hidden flex-col font-medium mt-4">
+<a href="https://github.com/i2mint/py2http" rel="nofollow noopener">GitHub</a>
+</nav><nav class="table w-full min-w-full my-6 lg:my-8">
+<ul class="current">
+<li class="toctree-l1 current" x-data="{ expanded: $el.classList.contains('current') ? true : false }"><a :class="{ 'expanded' : expanded }" @click="expanded = !expanded" class="reference internal expandable" href="../api.html">API reference<button @click.prevent.stop="expanded = !expanded" type="button" x-cloak=""><span class="sr-only"></span><svg fill="currentColor" height="18px" stroke="none" viewbox="0 0 24 24" width="18px" xmlns="http://www.w3.org/2000/svg"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></button></a><ul class="current" x-show="expanded">
+<li class="toctree-l2 current" x-data="{ expanded: $el.classList.contains('current') ? true : false }"><a :class="{ 'expanded' : expanded }" @click="expanded = !expanded" class="reference internal expandable" href="py2http.html">py2http<button @click.prevent.stop="expanded = !expanded" type="button" x-cloak=""><span class="sr-only"></span><svg fill="currentColor" height="18px" stroke="none" viewbox="0 0 24 24" width="18px" xmlns="http://www.w3.org/2000/svg"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></button></a><ul class="current" x-show="expanded">
+<li class="toctree-l3"><a class="reference internal" href="py2http.auth.html">py2http.auth</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.bottle_plugins.html">py2http.bottle_plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.config.html">py2http.config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.constants.html">py2http.constants</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.decorators.html">py2http.decorators</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.default_configs.html">py2http.default_configs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.diagnosis.html">py2http.diagnosis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.flask_plugins.html">py2http.flask_plugins</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">py2http.logs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.middleware.html">py2http.middleware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.obj_dispatch.html">py2http.obj_dispatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.openapi_utils.html">py2http.openapi_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.route_utils.html">py2http.route_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.schema_tools.html">py2http.schema_tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.service.html">py2http.service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.sizeof.html">py2http.sizeof</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.types.html">py2http.types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="py2http.util.html">py2http.util</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+<button @click="showSidebar = false" class="absolute md:hidden right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100" type="button">
+<svg class="h-4 w-4" fill="currentColor" height="24" stroke="none" viewbox="0 96 960 960" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M480 632 284 828q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536 576l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480 632Z"></path>
+</svg>
+</button>
+</aside>
+<main class="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_300px]">
+<div class="w-full min-w-0 mx-auto">
+<nav aria-label="breadcrumbs" class="flex items-center mb-4 space-x-1 text-sm text-muted-foreground">
+<a class="overflow-hidden text-ellipsis whitespace-nowrap hover:text-foreground" href="../index.html">
+<span class="hidden md:inline">Py2http</span>
+<svg aria-label="Home" class="md:hidden" fill="currentColor" height="18" stroke="none" viewbox="0 96 960 960" width="18" xmlns="http://www.w3.org/2000/svg">
+<path d="M240 856h120V616h240v240h120V496L480 316 240 496v360Zm-80 80V456l320-240 320 240v480H520V696h-80v240H160Zm320-350Z"></path>
+</svg>
+</a>
+<div class="mr-1">/</div><a class="hover:text-foreground overflow-hidden text-ellipsis whitespace-nowrap" href="../api.html">API reference</a>
+<div class="mr-1">/</div><a class="hover:text-foreground overflow-hidden text-ellipsis whitespace-nowrap" href="py2http.html">py2http</a>
+<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">py2http.logs</span>
+</nav>
+<div id="content" role="main">
+<section id="module-py2http.logs">
+<span id="py2http-logs"></span><h1>py2http.logs<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#module-py2http.logs">¶</a></h1>
+<p>Debug logging for py2http, as a separate concern controlled from outside the code (#1).</p>
+<p>Everything py2http says about what it is doing goes through the <code class="docutils literal notranslate"><span class="pre">py2http</span></code> logger namespace
+(<code class="docutils literal notranslate"><span class="pre">py2http.service</span></code>, …), never <code class="docutils literal notranslate"><span class="pre">print</span></code>. Python’s own defaults make it silent: nothing below
+<code class="docutils literal notranslate"><span class="pre">WARNING</span></code> is emitted unless the application configures logging, and warnings and errors surface on
+stderr as for any library. Two ways to turn the rest on, with no edit to py2http or the served app:</p>
+<ul class="simple">
+<li><p>from code: <code class="docutils literal notranslate"><span class="pre">py2http.logs.enable_debug()</span></code> (undo with <a class="reference internal" href="#py2http.logs.disable_debug" title="py2http.logs.disable_debug"><code class="xref py py-func docutils literal notranslate"><span class="pre">disable_debug()</span></code></a>), or the application’s own
+<code class="docutils literal notranslate"><span class="pre">logging.getLogger("py2http").setLevel(...)</span></code> and handlers;</p></li>
+<li><p>from the environment: <code class="docutils literal notranslate"><span class="pre">PY2HTTP_DEBUG=1</span></code> (or a level name such as <code class="docutils literal notranslate"><span class="pre">INFO</span></code>), read when py2http is
+imported.</p></li>
+</ul>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+</span><span id="line-2"><span class="gp">&gt;&gt;&gt; </span><span class="n">enable_debug</span><span class="p">(</span><span class="n">handler</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">NullHandler</span><span class="p">())</span>
+</span><span id="line-3"><span class="gp">&gt;&gt;&gt; </span><span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"py2http"</span><span class="p">)</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span>
+</span><span id="line-4"><span class="go">True</span>
+</span><span id="line-5"><span class="gp">&gt;&gt;&gt; </span><span class="n">disable_debug</span><span class="p">()</span>
+</span><span id="line-6"><span class="gp">&gt;&gt;&gt; </span><span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"py2http"</span><span class="p">)</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="n">logging</span><span class="o">.</span><span class="n">NOTSET</span>
+</span><span id="line-7"><span class="go">True</span>
+</span><span id="line-8"><span class="gp">&gt;&gt;&gt; </span><span class="n">_level_from_env</span><span class="p">(</span><span class="s2">"1"</span><span class="p">),</span> <span class="n">_level_from_env</span><span class="p">(</span><span class="s2">"info"</span><span class="p">),</span> <span class="n">_level_from_env</span><span class="p">(</span><span class="s2">"nonsense"</span><span class="p">),</span> <span class="n">_level_from_env</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+</span><span id="line-9"><span class="go">(10, 20, None, None)</span>
+</span></code></pre></div>
+</div>
+<p class="rubric">Module Attributes</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#py2http.logs.DEBUG_ENV" title="py2http.logs.DEBUG_ENV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEBUG_ENV</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code>/<code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">yes</span></code> or a level name.</p></td>
+</tr>
+</tbody>
+</table>
+<p class="rubric">Functions</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#py2http.logs.disable_debug" title="py2http.logs.disable_debug"><code class="xref py py-obj docutils literal notranslate"><span class="pre">disable_debug</span></code></a>()</p></td>
+<td><p>Undo <a class="reference internal" href="#py2http.logs.enable_debug" title="py2http.logs.enable_debug"><code class="xref py py-func docutils literal notranslate"><span class="pre">enable_debug()</span></code></a>: remove its handler and put the logger's level back to inherited.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#py2http.logs.enable_debug" title="py2http.logs.enable_debug"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enable_debug</span></code></a>([level, handler])</p></td>
+<td><p>Turn py2http's logging on at <code class="docutils literal notranslate"><span class="pre">level</span></code>, writing to <code class="docutils literal notranslate"><span class="pre">handler</span></code> (default: a stderr stream handler).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#py2http.logs.enable_debug_from_env" title="py2http.logs.enable_debug_from_env"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enable_debug_from_env</span></code></a>([environ])</p></td>
+<td><p>Switch debug logging on when <code class="docutils literal notranslate"><span class="pre">PY2HTTP_DEBUG</span></code> asks for it; whether it did.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#py2http.logs.get_logger" title="py2http.logs.get_logger"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_logger</span></code></a>([suffix])</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">py2http</span></code> logger, or its child <code class="docutils literal notranslate"><span class="pre">py2http.&lt;suffix&gt;</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<dl class="py data">
+<dt class="sig sig-object py" id="py2http.logs.DEBUG_ENV">
+<span class="sig-prename descclassname"><span class="pre">py2http.logs.</span></span><span class="sig-name descname"><span class="pre">DEBUG_ENV</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PY2HTTP_DEBUG'</span></span><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#py2http.logs.DEBUG_ENV" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#py2http.logs.DEBUG_ENV'">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">1</span></code>/<code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">yes</span></code> or a level name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Environment variable that switches debug logging on at import</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="py2http.logs.disable_debug">
+<span class="sig-prename descclassname"><span class="pre">py2http.logs.</span></span><span class="sig-name descname"><span class="pre">disable_debug</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/py2http/logs.html#disable_debug"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#py2http.logs.disable_debug" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#py2http.logs.disable_debug'">¶</a></dt>
+<dd><p>Undo <a class="reference internal" href="#py2http.logs.enable_debug" title="py2http.logs.enable_debug"><code class="xref py py-func docutils literal notranslate"><span class="pre">enable_debug()</span></code></a>: remove its handler and put the logger’s level back to inherited.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="py2http.logs.enable_debug">
+<span class="sig-prename descclassname"><span class="pre">py2http.logs.</span></span><span class="sig-name descname"><span class="pre">enable_debug</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">handler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/py2http/logs.html#enable_debug"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#py2http.logs.enable_debug" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#py2http.logs.enable_debug'">¶</a></dt>
+<dd><p>Turn py2http’s logging on at <code class="docutils literal notranslate"><span class="pre">level</span></code>, writing to <code class="docutils literal notranslate"><span class="pre">handler</span></code> (default: a stderr stream handler).</p>
+<p>Idempotent: calling it again replaces the handler it installed before.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></span></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="py2http.logs.enable_debug_from_env">
+<span class="sig-prename descclassname"><span class="pre">py2http.logs.</span></span><span class="sig-name descname"><span class="pre">enable_debug_from_env</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">environ</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">environ({'SHELL':</span> <span class="pre">'/bin/bash',</span> <span class="pre">'SELENIUM_JAR_PATH':</span> <span class="pre">'/usr/share/java/selenium-server.jar',</span> <span class="pre">'GITHUB_WORKSPACE':</span> <span class="pre">'/home/runner/work/py2http/py2http',</span> <span class="pre">'JAVA_HOME_11_X64':</span> <span class="pre">'/usr/lib/jvm/temurin-11-jdk-amd64',</span> <span class="pre">'JAVA_HOME_25_X64':</span> <span class="pre">'/usr/lib/jvm/temurin-25-jdk-amd64',</span> <span class="pre">'PROJECT_NAME':</span> <span class="pre">'py2http',</span> <span class="pre">'PKG_CONFIG_PATH':</span> <span class="pre">'/opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig',</span> <span class="pre">'GITHUB_PATH':</span> <span class="pre">'/home/runner/work/_temp/_runner_file_commands/add_path_ddefccb5-8e39-4eb3-9fb0-b45957ae9fe7',</span> <span class="pre">'GITHUB_ACTION':</span> <span class="pre">'__i2mint_epythet',</span> <span class="pre">'JAVA_HOME':</span> <span class="pre">'/usr/lib/jvm/temurin-25-jdk-amd64',</span> <span class="pre">'GITHUB_RUN_NUMBER':</span> <span class="pre">'253',</span> <span class="pre">'RUNNER_NAME':</span> <span class="pre">'GitHub</span> <span class="pre">Actions</span> <span class="pre">1000036407',</span> <span class="pre">'GRADLE_HOME':</span> <span class="pre">'/usr/share/gradle-9.9.3',</span> <span class="pre">'GITHUB_REPOSITORY_OWNER_ID':</span> <span class="pre">'47563785',</span> <span class="pre">'ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE':</span> <span class="pre">'/opt/actionarchivecache',</span> <span class="pre">'XDG_CONFIG_HOME':</span> <span class="pre">'/home/runner/.config',</span> <span class="pre">'Python_ROOT_DIR':</span> <span class="pre">'/opt/hostedtoolcache/Python/3.12.16/x64',</span> <span class="pre">'MEMORY_PRESSURE_WRITE':</span> <span class="pre">'c29tZSAyMDAwMDAgMjAwMDAwMAA=',</span> <span class="pre">'DOTNET_SKIP_FIRST_TIME_EXPERIENCE':</span> <span class="pre">'1',</span> <span class="pre">'ANT_HOME':</span> <span class="pre">'/usr/share/ant',</span> <span class="pre">'GITHUB_TRIGGERING_ACTOR':</span> <span class="pre">'thorwhalen',</span> <span class="pre">'pythonLocation':</span> <span class="pre">'/opt/hostedtoolcache/Python/3.12.16/x64',</span> <span class="pre">'GITHUB_REF_TYPE':</span> <span class="pre">'branch',</span> <span class="pre">'HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS':</span> <span class="pre">'3650',</span> <span class="pre">'ACTIONS_RUNNER_RETURN_JOB_RESULT_FOR_HOSTED':</span> <span class="pre">'1',</span> <span class="pre">'ANDROID_NDK':</span> <span class="pre">'/usr/local/lib/android/sdk/ndk/27.3.13750724',</span> <span class="pre">'BOOTSTRAP_HASKELL_NONINTERACTIVE':</span> <span class="pre">'1',</span> <span class="pre">'PWD':</span> <span class="pre">'/home/runner/work/py2http/py2http',</span> <span class="pre">'PIPX_BIN_DIR':</span> <span class="pre">'/opt/pipx_bin',</span> <span class="pre">'LOGNAME':</span> <span class="pre">'runner',</span> <span class="pre">'GITHUB_ARTIFACTS_LIST':</span> <span class="pre">'/home/runner/work/_temp/_runner_file_commands/artifacts_list_ddefccb5-8e39-4eb3-9fb0-b45957ae9fe7',</span> <span class="pre">'GITHUB_REPOSITORY_ID':</span> <span class="pre">'270721702',</span> <span class="pre">'GITHUB_ACTIONS':</span> <span class="pre">'true',</span> <span class="pre">'USE_BAZEL_FALLBACK_VERSION':</span> <span class="pre">'silent:',</span> <span class="pre">'ANDROID_NDK_LATEST_HOME':</span> <span class="pre">'/usr/local/lib/android/sdk/ndk/30.0.16248370',</span> <span class="pre">'SYSTEMD_EXEC_PID':</span> <span class="pre">'2155',</span> <span class="pre">'GITHUB_SHA':</span> <span class="pre">'6738692b876bf333befa4c708abdf0a946ee518e',</span> <span class="pre">'GITHUB_WORKFLOW_REF':</span> <span class="pre">'i2mint/py2http/.github/workflows/ci.yml@refs/heads/master',</span> <span class="pre">'POWERSHELL_DISTRIBUTION_CHANNEL':</span> <span class="pre">'GitHub-Actions-Linux',</span> <span class="pre">'RUNNER_ENVIRONMENT':</span> <span class="pre">'github-hosted',</span> <span class="pre">'DOTNET_MULTILEVEL_LOOKUP':</span> <span class="pre">'0',</span> <span class="pre">'GOROOT_1_27_X64':</span> <span class="pre">'/opt/hostedtoolcache/go/1.27.4/x64',</span> <span class="pre">'GITHUB_REF':</span> <span class="pre">'refs/heads/master',</span> <span class="pre">'RUNNER_OS':</span> <span class="pre">'Linux',</span> <span class="pre">'GITHUB_REF_PROTECTED':</span> <span class="pre">'false',</span> <span class="pre">'HOME':</span> <span class="pre">'/home/runner',</span> <span class="pre">'GITHUB_API_URL':</span> <span class="pre">'https://api.github.com',</span> <span class="pre">'LANG':</span> <span class="pre">'C.UTF-8',</span> <span class="pre">'GOROOT_1_25_X64':</span> <span class="pre">'/opt/hostedtoolcache/go/1.25.14/x64',</span> <span class="pre">'RUNNER_TRACKING_ID':</span> <span class="pre">'github_e65d2d37-cc99-44c7-a4d2-7aca8a4dfb46',</span> <span class="pre">'RUNNER_ARCH':</span> <span class="pre">'X64',</span> <span class="pre">'MEMORY_PRESSURE_WATCH':</span> <span class="pre">'/sys/fs/cgroup/system.slice/hosted-compute-agent.service/memory.pressure',</span> <span class="pre">'RUNNER_TEMP':</span> <span class="pre">'/home/runner/work/_temp',</span> <span class="pre">'GITHUB_STATE':</span> <span class="pre">'/home/runner/work/_temp/_runner_file_commands/save_state_ddefccb5-8e39-4eb3-9fb0-b45957ae9fe7',</span> <span class="pre">'EDGEWEBDRIVER':</span> <span class="pre">'/usr/local/share/edge_driver',</span> <span class="pre">'JAVA_HOME_21_X64':</span> <span class="pre">'/usr/lib/jvm/temurin-21-jdk-amd64',</span> <span class="pre">'GITHUB_ENV':</span> <span class="pre">'/home/runner/work/_temp/_runner_file_commands/set_env_ddefccb5-8e39-4eb3-9fb0-b45957ae9fe7',</span> <span class="pre">'GITHUB_EVENT_PATH':</span> <span class="pre">'/home/runner/work/_temp/_github_workflow/event.json',</span> <span class="pre">'INVOCATION_ID':</span> <span class="pre">'8986c68d1dbf4d01b782f5fb8755f1f3',</span> <span class="pre">'GITHUB_EVENT_NAME':</span> <span class="pre">'push',</span> <span class="pre">'GITHUB_RUN_ID':</span> <span class="pre">'47643871282',</span> <span class="pre">'JAVA_HOME_17_X64':</span> <span class="pre">'/usr/lib/jvm/temurin-17-jdk-amd64',</span> <span class="pre">'ANDROID_NDK_HOME':</span> <span class="pre">'/usr/local/lib/android/sdk/ndk/27.3.13750724',</span> <span class="pre">'GITHUB_STEP_SUMMARY':</span> <span class="pre">'/home/runner/work/_temp/_runner_file_commands/step_summary_ddefccb5-8e39-4eb3-9fb0-b45957ae9fe7',</span> <span class="pre">'HOMEBREW_NO_AUTO_UPDATE':</span> <span class="pre">'1',</span> <span class="pre">'GITHUB_ACTOR':</span> <span class="pre">'thorwhalen',</span> <span class="pre">'NVM_DIR':</span> <span class="pre">'/home/runner/.nvm',</span> <span class="pre">'SGX_AESM_ADDR':</span> <span class="pre">'1',</span> <span class="pre">'GITHUB_RUN_ATTEMPT':</span> <span class="pre">'1',</span> <span class="pre">'ANDROID_HOME':</span> <span class="pre">'/usr/local/lib/android/sdk',</span> <span class="pre">'GITHUB_GRAPHQL_URL':</span> <span class="pre">'https://api.github.com/graphql',</span> <span class="pre">'ACCEPT_EULA':</span> <span class="pre">'Y',</span> <span class="pre">'USER':</span> <span class="pre">'runner',</span> <span class="pre">'PSModulePath':</span> <span class="pre">'/root/.local/share/powershell/Modules:/usr/local/share/powershell/Modules:/opt/microsoft/powershell/7/Modules:/usr/share/az_15.6.1',</span> <span class="pre">'GITHUB_ACTION_PATH':</span> <span class="pre">'/home/runner/work/_actions/i2mint/epythet/master/actions/publish-github-pages',</span> <span class="pre">'GITHUB_SERVER_URL':</span> <span class="pre">'https://github.com',</span> <span class="pre">'PIPX_HOME':</span> <span class="pre">'/opt/pipx',</span> <span class="pre">'GECKOWEBDRIVER':</span> <span class="pre">'/usr/local/share/gecko_driver',</span> <span class="pre">'CHROMEWEBDRIVER':</span> <span class="pre">'/usr/local/share/chromedriver-linux64',</span> <span class="pre">'SHLVL':</span> <span class="pre">'1',</span> <span class="pre">'ANDROID_SDK_ROOT':</span> <span class="pre">'/usr/local/lib/android/sdk',</span> <span class="pre">'VCPKG_INSTALLATION_ROOT':</span> <span class="pre">'/usr/local/share/vcpkg',</span> <span class="pre">'GITHUB_ACTOR_ID':</span> <span class="pre">'1906276',</span> <span class="pre">'ACTIONS_ORCHESTRATION_ID':</span> <span class="pre">'4a296566-edc0-85c7-9200-27a54a0a06c0.github-pages.__default',</span> <span class="pre">'RUNNER_TOOL_CACHE':</span> <span class="pre">'/opt/hostedtoolcache',</span> <span class="pre">'ImageVersion':</span> <span class="pre">'20261129.15.1',</span> <span class="pre">'Python3_ROOT_DIR':</span> <span class="pre">'/opt/hostedtoolcache/Python/3.12.16/x64',</span> <span class="pre">'DOTNET_NOLOGO':</span> <span class="pre">'1',</span> <span class="pre">'GITHUB_ARTIFACTS':</span> <span class="pre">'/home/runner/work/_temp/_runner_file_commands/artifacts_ddefccb5-8e39-4eb3-9fb0-b45957ae9fe7',</span> <span class="pre">'GITHUB_WORKFLOW_SHA':</span> <span class="pre">'6738692b876bf333befa4c708abdf0a946ee518e',</span> <span class="pre">'GITHUB_REF_NAME':</span> <span class="pre">'master',</span> <span class="pre">'GITHUB_JOB':</span> <span class="pre">'github-pages',</span> <span class="pre">'LD_LIBRARY_PATH':</span> <span class="pre">'/opt/hostedtoolcache/Python/3.12.16/x64/lib',</span> <span class="pre">'XDG_RUNTIME_DIR':</span> <span class="pre">'/run/user/1001',</span> <span class="pre">'AZURE_EXTENSION_DIR':</span> <span class="pre">'/opt/az/azcliextensions',</span> <span class="pre">'GOROOT_1_26_X64':</span> <span class="pre">'/opt/hostedtoolcache/go/1.26.11/x64',</span> <span class="pre">'GITHUB_REPOSITORY':</span> <span class="pre">'i2mint/py2http',</span> <span class="pre">'Python2_ROOT_DIR':</span> <span class="pre">'/opt/hostedtoolcache/Python/3.12.16/x64',</span> <span class="pre">'ANDROID_NDK_ROOT':</span> <span class="pre">'/usr/local/lib/android/sdk/ndk/27.3.13750724',</span> <span class="pre">'CHROME_BIN':</span> <span class="pre">'/usr/bin/google-chrome',</span> <span class="pre">'GITHUB_RETENTION_DAYS':</span> <span class="pre">'90',</span> <span class="pre">'JOURNAL_STREAM':</span> <span class="pre">'10:12273',</span> <span class="pre">'RUNNER_WORKSPACE':</span> <span class="pre">'/home/runner/work/py2http',</span> <span class="pre">'GITHUB_ACTION_REPOSITORY':</span> <span class="pre">'',</span> <span class="pre">'HCA_CLOUD_PROVIDER':</span> <span class="pre">'azure',</span> <span class="pre">'PATH':</span> <span class="pre">'/opt/hostedtoolcache/Python/3.12.16/x64/bin:/opt/hostedtoolcache/Python/3.12.16/x64:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin',</span> <span class="pre">'GITHUB_BASE_REF':</span> <span class="pre">'',</span> <span class="pre">'GHCUP_INSTALL_BASE_PREFIX':</span> <span class="pre">'/usr/local',</span> <span class="pre">'CI':</span> <span class="pre">'true',</span> <span class="pre">'SWIFT_PATH':</span> <span class="pre">'/usr/share/swift/usr/bin',</span> <span class="pre">'ImageOS':</span> <span class="pre">'ubuntu26',</span> <span class="pre">'GITHUB_REPOSITORY_OWNER':</span> <span class="pre">'i2mint',</span> <span class="pre">'GITHUB_HEAD_REF':</span> <span class="pre">'',</span> <span class="pre">'GITHUB_ACTION_REF':</span> <span class="pre">'',</span> <span class="pre">'ENABLE_RUNNER_TRACING':</span> <span class="pre">'true',</span> <span class="pre">'GITHUB_WORKFLOW':</span> <span class="pre">'Continuous</span> <span class="pre">Integration',</span> <span class="pre">'DEBIAN_FRONTEND':</span> <span class="pre">'noninteractive',</span> <span class="pre">'GITHUB_OUTPUT':</span> <span class="pre">'/home/runner/work/_temp/_runner_file_commands/set_output_ddefccb5-8e39-4eb3-9fb0-b45957ae9fe7',</span> <span class="pre">'AGENT_TOOLSDIRECTORY':</span> <span class="pre">'/opt/hostedtoolcache',</span> <span class="pre">'_':</span> <span class="pre">'/opt/hostedtoolcache/Python/3.12.16/x64/bin/epythet',</span> <span class="pre">'EPYTHET_PROJECT_DIR':</span> <span class="pre">'/home/runner/work/py2http/py2http',</span> <span class="pre">'EPYTHET_OVERRIDES':</span> <span class="pre">'{"api_generator":</span> <span class="pre">"autosummary"}',</span> <span class="pre">'EPYTHET_BUILD_INFO':</span> <span class="pre">'{"schema_version":</span> <span class="pre">1,</span> <span class="pre">"built_at":</span> <span class="pre">"2026-12-06T11:29:06Z",</span> <span class="pre">"package":</span> <span class="pre">{"name":</span> <span class="pre">"py2http",</span> <span class="pre">"version":</span> <span class="pre">"0.1.79",</span> <span class="pre">"display_name":</span> <span class="pre">"Py2http",</span> <span class="pre">"source":</span> <span class="pre">"setup.cfg"},</span> <span class="pre">"git":</span> <span class="pre">{"available":</span> <span class="pre">true,</span> <span class="pre">"commit":</span> <span class="pre">"71bf10de64ea9345098de861fd1c966a8fd285ba",</span> <span class="pre">"short_commit":</span> <span class="pre">"71bf10d",</span> <span class="pre">"branch":</span> <span class="pre">"master",</span> <span class="pre">"tags":</span> <span class="pre">["0.1.79"],</span> <span class="pre">"dirty":</span> <span class="pre">false,</span> <span class="pre">"remote_url":</span> <span class="pre">"https://github.com/i2mint/py2http",</span> <span class="pre">"commit_url":</span> <span class="pre">"https://github.com/i2mint/py2http/commit/71bf10de64ea9345098de861fd1c966a8fd285ba",</span> <span class="pre">"error":</span> <span class="pre">null},</span> <span class="pre">"ci":</span> <span class="pre">{"provider":</span> <span class="pre">"github",</span> <span class="pre">"repository":</span> <span class="pre">"i2mint/py2http",</span> <span class="pre">"sha":</span> <span class="pre">"6738692b876bf333befa4c708abdf0a946ee518e",</span> <span class="pre">"sha_in_history":</span> <span class="pre">true,</span> <span class="pre">"ref":</span> <span class="pre">"refs/heads/master",</span> <span class="pre">"ref_name":</span> <span class="pre">"master",</span> <span class="pre">"run_id":</span> <span class="pre">"47643871282",</span> <span class="pre">"run_url":</span> <span class="pre">"https://github.com/i2mint/py2http/actions/runs/47643871282",</span> <span class="pre">"server_url":</span> <span class="pre">"https://github.com"},</span> <span class="pre">"tools":</span> <span class="pre">{"epythet":</span> <span class="pre">"0.2.26",</span> <span class="pre">"sphinx":</span> <span class="pre">"9.1.1",</span> <span class="pre">"docutils":</span> <span class="pre">"0.22.4",</span> <span class="pre">"python":</span> <span class="pre">"3.12.16"},</span> <span class="pre">"config":</span> <span class="pre">{"theme":</span> <span class="pre">"auto",</span> <span class="pre">"html_theme":</span> <span class="pre">"sphinxawesome_theme",</span> <span class="pre">"accent":</span> <span class="pre">"#186a23",</span> <span class="pre">"mode":</span> <span class="pre">"auto",</span> <span class="pre">"api_generator":</span> <span class="pre">"autosummary",</span> <span class="pre">"ignore":</span> <span class="pre">["tests/",</span> <span class="pre">"scrap/",</span> <span class="pre">"examples/"],</span> <span class="pre">"agent_outputs":</span> <span class="pre">true,</span> <span class="pre">"aggregates":</span> <span class="pre">["md"],</span> <span class="pre">"ai_artifacts":</span> <span class="pre">true,</span> <span class="pre">"provenance":</span> <span class="pre">true,</span> <span class="pre">"docs_dir":</span> <span class="pre">"docsrc"},</span> <span class="pre">"site":</span> <span class="pre">{"modules_documented":</span> <span class="pre">null,</span> <span class="pre">"objects_documented":</span> <span class="pre">null},</span> <span class="pre">"pypi":</span> <span class="pre">{"checked":</span> <span class="pre">true,</span> <span class="pre">"latest":</span> <span class="pre">"0.1.79",</span> <span class="pre">"relation":</span> <span class="pre">"same",</span> <span class="pre">"error":</span> <span class="pre">null},</span> <span class="pre">"reproduce":</span> <span class="pre">"git</span> <span class="pre">clone</span> <span class="pre">https://github.com/i2mint/py2http</span> <span class="pre">&amp;&amp;</span> <span class="pre">cd</span> <span class="pre">py2http\\ngit</span> <span class="pre">checkout</span> <span class="pre">71bf10de64ea9345098de861fd1c966a8fd285ba\\npip</span> <span class="pre">install</span> <span class="pre">\\"epythet==0.2.26\\"\\nepythet</span> <span class="pre">quickstart</span> <span class="pre">.</span> <span class="pre">--ignore</span> <span class="pre">tests/</span> <span class="pre">scrap/</span> <span class="pre">examples/",</span> <span class="pre">"warnings":</span> <span class="pre">[],</span> <span class="pre">"alignment":</span> <span class="pre">{"aligned":</span> <span class="pre">true,</span> <span class="pre">"notes":</span> <span class="pre">[]}}',</span> <span class="pre">'DOCUTILSCONFIG':</span> <span class="pre">'/home/runner/work/py2http/py2http/docsrc/docutils.conf'})</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/py2http/logs.html#enable_debug_from_env"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#py2http.logs.enable_debug_from_env" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#py2http.logs.enable_debug_from_env'">¶</a></dt>
+<dd><p>Switch debug logging on when <code class="docutils literal notranslate"><span class="pre">PY2HTTP_DEBUG</span></code> asks for it; whether it did.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="py2http.logs.get_logger">
+<span class="sig-prename descclassname"><span class="pre">py2http.logs.</span></span><span class="sig-name descname"><span class="pre">get_logger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/py2http/logs.html#get_logger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#py2http.logs.get_logger" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#py2http.logs.get_logger'">¶</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">py2http</span></code> logger, or its child <code class="docutils literal notranslate"><span class="pre">py2http.&lt;suffix&gt;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Logger</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+</section>
+</div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
+<div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
+<ul>
+<li><a :data-current="activeSection === '#py2http.logs.DEBUG_ENV'" class="reference internal" href="#py2http.logs.DEBUG_ENV"><code class="docutils literal notranslate"><span class="pre">DEBUG_ENV</span></code></a></li>
+<li><a :data-current="activeSection === '#py2http.logs.disable_debug'" class="reference internal" href="#py2http.logs.disable_debug"><code class="docutils literal notranslate"><span class="pre">disable_debug()</span></code></a></li>
+<li><a :data-current="activeSection === '#py2http.logs.enable_debug'" class="reference internal" href="#py2http.logs.enable_debug"><code class="docutils literal notranslate"><span class="pre">enable_debug()</span></code></a></li>
+<li><a :data-current="activeSection === '#py2http.logs.enable_debug_from_env'" class="reference internal" href="#py2http.logs.enable_debug_from_env"><code class="docutils literal notranslate"><span class="pre">enable_debug_from_env()</span></code></a></li>
+<li><a :data-current="activeSection === '#py2http.logs.get_logger'" class="reference internal" href="#py2http.logs.get_logger"><code class="docutils literal notranslate"><span class="pre">get_logger()</span></code></a></li>
+</ul>
+</div>
+</aside>
+</main>
+</div>
+</div><footer class="py-6 border-t border-border md:py-0">
+<div class="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
+<div class="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
+<p class="text-sm leading-loose text-center text-muted-foreground md:text-left">© 
+2020
+Otosense </p>
+</div>
+</div>
+</footer>
+</div>
+<script src="../_static/documentation_options.js?v=bcc08eff"></script>
+<script src="../_static/doctools.js?v=fd6eb6e6"></script>
+<script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="../_static/copybutton.js?v=fd10adb8"></script>
+<script defer="defer" src="../_static/theme.js?v=49cc6205"></script>
+</body>
+</html>

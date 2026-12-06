@@ -1,41 +1,41 @@
 {
   "schema_version": 1,
-  "built_at": "2026-10-20T18:35:17Z",
+  "built_at": "2026-12-06T11:29:06Z",
   "package": {
     "name": "py2http",
-    "version": "0.1.78",
+    "version": "0.1.79",
     "display_name": "Py2http",
     "source": "setup.cfg"
   },
   "git": {
     "available": true,
-    "commit": "1831bc256eea64f10b753cf6c7762b896d0fd01a",
-    "short_commit": "1831bc2",
+    "commit": "71bf10de64ea9345098de861fd1c966a8fd285ba",
+    "short_commit": "71bf10d",
     "branch": "master",
     "tags": [
-      "0.1.78"
+      "0.1.79"
     ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/py2http",
-    "commit_url": "https://github.com/i2mint/py2http/commit/1831bc256eea64f10b753cf6c7762b896d0fd01a",
+    "commit_url": "https://github.com/i2mint/py2http/commit/71bf10de64ea9345098de861fd1c966a8fd285ba",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/py2http",
-    "sha": "f87b5cea7f924cc0169ffd927c521c1a4d09441b",
+    "sha": "6738692b876bf333befa4c708abdf0a946ee518e",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "39475703674",
-    "run_url": "https://github.com/i2mint/py2http/actions/runs/39475703674",
+    "run_id": "47643871282",
+    "run_url": "https://github.com/i2mint/py2http/actions/runs/47643871282",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.22",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
-    "python": "3.12.15"
+    "python": "3.12.16"
   },
   "config": {
     "theme": "auto",
@@ -57,21 +57,19 @@
     "docs_dir": "docsrc"
   },
   "site": {
-    "modules_documented": 18,
-    "objects_documented": 76
+    "modules_documented": 19,
+    "objects_documented": 81
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.77",
-    "relation": "ahead",
+    "latest": "0.1.79",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/py2http && cd py2http\ngit checkout 1831bc256eea64f10b753cf6c7762b896d0fd01a\npip install \"epythet==0.2.22\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/py2http && cd py2http\ngit checkout 71bf10de64ea9345098de861fd1c966a8fd285ba\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.1.78) is ahead of the latest release on PyPI (0.1.77): these docs describe unreleased code."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }

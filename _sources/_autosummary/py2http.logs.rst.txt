@@ -1,0 +1,21 @@
+py2http.logs
+============
+
+.. automodule:: py2http.logs
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      DEBUG_ENV
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      disable_debug
+      enable_debug
+      enable_debug_from_env
+      get_logger
+   

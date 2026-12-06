@@ -29,7 +29,7 @@
   <meta property="og:title" content="Index | Py2http" />
   <meta name="twitter:title" content="Index | Py2http" />
   <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
-  <link rel="stylesheet" type="text/css" href="_static/theme.css?v=d6d7c91b" />
+  <link rel="stylesheet" type="text/css" href="_static/theme.css?v=009055c6" />
   <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
   <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
   <link rel="stylesheet" type="text/css" href="_static/epythet.css?v=681d3bae" />
@@ -122,6 +122,7 @@
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.default_configs.html">py2http.default_configs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.diagnosis.html">py2http.diagnosis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.flask_plugins.html">py2http.flask_plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.logs.html">py2http.logs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.middleware.html">py2http.middleware</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.obj_dispatch.html">py2http.obj_dispatch</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.openapi_utils.html">py2http.openapi_utils</a></li>
@@ -233,6 +234,8 @@
   <h2 id="D">D</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul style="margin-left:0;list-style-type:none">
+      <li><a href="_autosummary/py2http.logs.html#py2http.logs.DEBUG_ENV">DEBUG_ENV (in module py2http.logs)</a>
+</li>
       <li><a href="_autosummary/py2http.auth.html#py2http.auth.decode_jwt">decode_jwt() (in module py2http.auth)</a>
 </li>
       <li><a href="_autosummary/py2http.decorators.html#py2http.decorators.DecoParameter">DecoParameter (class in py2http.decorators)</a>
@@ -251,6 +254,8 @@
       </ul></li>
       <li><a href="_autosummary/py2http.util.html#py2http.util.deprecate">deprecate() (in module py2http.util)</a>
 </li>
+      <li><a href="_autosummary/py2http.logs.html#py2http.logs.disable_debug">disable_debug() (in module py2http.logs)</a>
+</li>
   </ul></td>
   </tr>
       </table>
@@ -258,10 +263,14 @@
   <h2 id="E">E</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul style="margin-left:0;list-style-type:none">
-      <li><a href="_autosummary/py2http.decorators.html#py2http.decorators.ensure_awaitable_return_annot">ensure_awaitable_return_annot() (in module py2http.decorators)</a>
+      <li><a href="_autosummary/py2http.logs.html#py2http.logs.enable_debug">enable_debug() (in module py2http.logs)</a>
+</li>
+      <li><a href="_autosummary/py2http.logs.html#py2http.logs.enable_debug_from_env">enable_debug_from_env() (in module py2http.logs)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul style="margin-left:0;list-style-type:none">
+      <li><a href="_autosummary/py2http.decorators.html#py2http.decorators.ensure_awaitable_return_annot">ensure_awaitable_return_annot() (in module py2http.decorators)</a>
+</li>
       <li><a href="_autosummary/py2http.default_configs.html#py2http.default_configs.error_status">error_status() (in module py2http.default_configs)</a>
 </li>
   </ul></td>
@@ -289,6 +298,10 @@
   
   <h2 id="G">G</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul style="margin-left:0;list-style-type:none">
+      <li><a href="_autosummary/py2http.logs.html#py2http.logs.get_logger">get_logger() (in module py2http.logs)</a>
+</li>
+  </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul style="margin-left:0;list-style-type:none">
       <li><a href="_autosummary/py2http.config.html#py2http.config.get_result">get_result() (in module py2http.config)</a>
 </li>
@@ -403,6 +416,8 @@
         <li><a href="_autosummary/py2http.diagnosis.html#module-py2http.diagnosis">py2http.diagnosis</a>
 </li>
         <li><a href="_autosummary/py2http.flask_plugins.html#module-py2http.flask_plugins">py2http.flask_plugins</a>
+</li>
+        <li><a href="_autosummary/py2http.logs.html#module-py2http.logs">py2http.logs</a>
 </li>
         <li><a href="_autosummary/py2http.middleware.html#module-py2http.middleware">py2http.middleware</a>
 </li>
@@ -528,6 +543,13 @@
 
       <ul style="list-style-type:none">
         <li><a href="_autosummary/py2http.flask_plugins.html#module-py2http.flask_plugins">module</a>
+</li>
+      </ul></li>
+      <li>
+    py2http.logs
+
+      <ul style="list-style-type:none">
+        <li><a href="_autosummary/py2http.logs.html#module-py2http.logs">module</a>
 </li>
       </ul></li>
       <li>
@@ -688,12 +710,12 @@ Otosense&nbsp;</p>
 </footer>
     </div>
     
-    <script src="_static/documentation_options.js?v=18b80ae6"></script>
+    <script src="_static/documentation_options.js?v=bcc08eff"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=fd10adb8"></script>
-    <script defer="defer" src="_static/theme.js?v=5db23cf8"></script>
+    <script defer="defer" src="_static/theme.js?v=49cc6205"></script>
     <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 

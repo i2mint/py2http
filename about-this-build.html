@@ -29,7 +29,7 @@
 <meta content="About this build | Py2http" property="og:title"/>
 <meta content="About this build | Py2http" name="twitter:title"/>
 <link href="_static/pygments.css?v=d75fae25" rel="stylesheet" type="text/css"/>
-<link href="_static/theme.css?v=d6d7c91b" rel="stylesheet" type="text/css"/>
+<link href="_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
 <link href="_static/sphinx_autodoc_typehints.css?v=057ac668" rel="stylesheet" type="text/css"/>
 <link href="_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
 <link href="_static/epythet.css?v=681d3bae" rel="stylesheet" type="text/css"/>
@@ -90,6 +90,7 @@
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.default_configs.html">py2http.default_configs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.diagnosis.html">py2http.diagnosis</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.flask_plugins.html">py2http.flask_plugins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.logs.html">py2http.logs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.middleware.html">py2http.middleware</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.obj_dispatch.html">py2http.obj_dispatch</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/py2http.openapi_utils.html">py2http.openapi_utils</a></li>
@@ -128,13 +129,10 @@
 
 <section id="about-this-build">
 <h1>About this build<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#about-this-build">¶</a></h1>
-<p>This documentation was built on <strong>2026-10-20 18:35 UTC</strong> from commit <a href="https://github.com/i2mint/py2http/commit/1831bc256eea64f10b753cf6c7762b896d0fd01a"><code>1831bc2</code></a> on branch <code>master</code>, for <strong>py2http 0.1.78</strong> (from <code>setup.cfg</code>).</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The documentation and the package may be misaligned:</p>
-<ul class="simple">
-<li><p>The documented version (0.1.78) is ahead of the latest release on PyPI (0.1.77): these docs describe unreleased code.</p></li>
-</ul>
+<p>This documentation was built on <strong>2026-12-06 11:29 UTC</strong> from commit <a href="https://github.com/i2mint/py2http/commit/71bf10de64ea9345098de861fd1c966a8fd285ba"><code>71bf10d</code></a> on branch <code>master</code>, for <strong>py2http 0.1.79</strong> (from <code>setup.cfg</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.</p>
 </div>
 <section id="source">
 <h2>Source<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#source" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#source'">¶</a></h2>
@@ -146,13 +144,13 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Commit</p></td>
-<td><p><a href="https://github.com/i2mint/py2http/commit/1831bc256eea64f10b753cf6c7762b896d0fd01a"><code>1831bc256eea64f10b753cf6c7762b896d0fd01a</code></a></p></td>
+<td><p><a href="https://github.com/i2mint/py2http/commit/71bf10de64ea9345098de861fd1c966a8fd285ba"><code>71bf10de64ea9345098de861fd1c966a8fd285ba</code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Branch</p></td>
 <td><p><code>master</code></p></td>
 </tr>
 <tr class="row-even"><td><p>Tags at this commit</p></td>
-<td><p><code>0.1.78</code></p></td>
+<td><p><code>0.1.79</code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Working tree</p></td>
 <td><p>clean</p></td>
@@ -176,13 +174,13 @@
 <td><p><code>i2mint/py2http</code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Run</p></td>
-<td><p><a href="https://github.com/i2mint/py2http/actions/runs/39475703674">39475703674</a></p></td>
+<td><p><a href="https://github.com/i2mint/py2http/actions/runs/47643871282">47643871282</a></p></td>
 </tr>
 <tr class="row-even"><td><p>Ref</p></td>
 <td><p><code>refs/heads/master</code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Event commit</p></td>
-<td><p><code>f87b5cea7f924cc0169ffd927c521c1a4d09441b</code> (in the history of the built commit)</p></td>
+<td><p><code>6738692b876bf333befa4c708abdf0a946ee518e</code> (in the history of the built commit)</p></td>
 </tr>
 </tbody>
 </table>
@@ -197,7 +195,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>epythet</p></td>
-<td><p>0.2.22</p></td>
+<td><p>0.2.26</p></td>
 </tr>
 <tr class="row-odd"><td><p>Sphinx</p></td>
 <td><p>9.1.1</p></td>
@@ -206,7 +204,7 @@
 <td><p>0.22.4</p></td>
 </tr>
 <tr class="row-odd"><td><p>Python</p></td>
-<td><p>3.12.15</p></td>
+<td><p>3.12.16</p></td>
 </tr>
 </tbody>
 </table>
@@ -246,14 +244,14 @@
 </section>
 <section id="package-on-pypi">
 <h2>Package on PyPI<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#package-on-pypi" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#package-on-pypi'">¶</a></h2>
-<p>Latest release: <a href="https://pypi.org/project/py2http/0.1.77/">0.1.77</a>, older than the documented version (0.1.78).</p>
+<p>Latest release: <a href="https://pypi.org/project/py2http/0.1.79/">0.1.79</a>, the same as the documented version.</p>
 </section>
-<section id="site"><h2>Site</h2><table class="docutils align-default"><tbody><tr><td><p>Modules documented</p></td><td><p>18</p></td></tr><tr><td><p>Objects documented</p></td><td><p>76</p></td></tr></tbody></table></section>
+<section id="site"><h2>Site</h2><table class="docutils align-default"><tbody><tr><td><p>Modules documented</p></td><td><p>19</p></td></tr><tr><td><p>Objects documented</p></td><td><p>81</p></td></tr></tbody></table></section>
 <section id="reproduce">
 <h2>Reproduce<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#reproduce" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#reproduce'">¶</a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/i2mint/py2http<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>py2http
-</span><span id="line-2">git<span class="w"> </span>checkout<span class="w"> </span>1831bc256eea64f10b753cf6c7762b896d0fd01a
-</span><span id="line-3">pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"epythet==0.2.22"</span>
+</span><span id="line-2">git<span class="w"> </span>checkout<span class="w"> </span>71bf10de64ea9345098de861fd1c966a8fd285ba
+</span><span id="line-3">pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"epythet==0.2.26"</span>
 </span><span id="line-4">epythet<span class="w"> </span>quickstart<span class="w"> </span>.<span class="w"> </span>--ignore<span class="w"> </span>tests/<span class="w"> </span>scrap/<span class="w"> </span>examples/
 </span></code></pre></div>
 </div>
@@ -284,11 +282,11 @@ Otosense </p>
 </div>
 </footer>
 </div>
-<script src="_static/documentation_options.js?v=18b80ae6"></script>
+<script src="_static/documentation_options.js?v=bcc08eff"></script>
 <script src="_static/doctools.js?v=fd6eb6e6"></script>
 <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="_static/clipboard.min.js?v=a7894cd8"></script>
 <script src="_static/copybutton.js?v=fd10adb8"></script>
-<script defer="defer" src="_static/theme.js?v=5db23cf8"></script>
+<script defer="defer" src="_static/theme.js?v=49cc6205"></script>
 </body>
 </html>
