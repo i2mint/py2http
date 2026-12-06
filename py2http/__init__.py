@@ -6,6 +6,10 @@ and provides the ability to generate OpenAPI specifications for the created HTTP
 services. Additionally, it includes middleware, plugins, and decorators to enhance
 the functionality of the HTTP services."""
 
+from .logs import enable_debug_from_env as _enable_debug_from_env
+
+_enable_debug_from_env()  # PY2HTTP_DEBUG=1 turns the py2http logger on, with no edit to the app
+
 from .middleware import mk_jwt_middleware, mk_superadmin_middleware
 from .bottle_plugins import JWTPlugin, ApiKeyAuthPlugin
 from .service import (

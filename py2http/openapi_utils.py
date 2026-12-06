@@ -14,7 +14,10 @@ way to document and expose your functions as HTTP endpoints."""
 from typing import Any
 
 from py2http.default_configs import DFLT_CONTENT_TYPE
+from py2http.logs import get_logger
 from py2http.util import conditional_logger, CreateProcess, lazyprop
+
+logger = get_logger("openapi")
 
 oatype_for_pytype = {
     str: "string",
@@ -185,7 +188,7 @@ def mk_obj_schema(request_object):
         for key, item in request_object.items():
             output[key] = mk_arg_schema(item)
     except AttributeError:
-        print(f"Accidentally got a tuple: {str(request_object)}")
+        logger.debug("Accidentally got a tuple: %s", request_object)
     return output
 
 
