@@ -206,7 +206,6 @@ def error_status(error: Exception) -> int:
     return 500
 
 
-
 def server_error_message(error: Exception) -> str:
     """The text a client gets for an unexpected (500) error.
 
@@ -224,10 +223,9 @@ def server_error_message(error: Exception) -> str:
     if os.getenv(EXPOSE_ERRORS_ENV_VAR) and not os.getenv(OPAQUE_ERRORS_ENV_VAR):
         return str(error)
     error_id = uuid.uuid4().hex[:12]
-    logger.error(
-        "Internal server error %s: %s", error_id, error, exc_info=error
-    )
+    logger.error("Internal server error %s: %s", error_id, error, exc_info=error)
     return f"Internal server error (error id {error_id})"
+
 
 def aiohttp_error_handler(error: Exception):
     status = error_status(error)
@@ -257,7 +255,8 @@ def bottle_error_handler(error: Exception):
 
 def flask_error_handler(error: Exception):
     """The ``(body, status, headers)`` a Flask view returns for an error, mapped like
-    the bottle handler (a 500 carries :func:`server_error_message`, not the exception text)."""
+    the bottle handler (a 500 carries :func:`server_error_message`, not the exception text).
+    """
     message = str(error)
     status = error_status(error)
     code = getattr(

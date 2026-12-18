@@ -58,7 +58,10 @@ def test_500_text_hidden_by_default(monkeypatch, capsys, caplog):
     assert body["error"].startswith("Internal server error (error id ")
     error_id = body["error"].rsplit(" ", 1)[-1].rstrip(")")
     # the operator can find the exception under the id the client was given
-    assert any(error_id in r.getMessage() and "internal detail" in r.getMessage() for r in caplog.records)
+    assert any(
+        error_id in r.getMessage() and "internal detail" in r.getMessage()
+        for r in caplog.records
+    )
 
 
 def test_expose_errors_sends_500_text(monkeypatch, capsys):
@@ -119,8 +122,11 @@ def test_flask_opaque_errors_hides_500_text(monkeypatch):
     app.add_url_rule(
         "/f", "f", lambda: flask_error_handler(KeyError("internal detail"))
     )
-    assert app.test_client().get("/f").get_json()["error"].startswith(
-        "Internal server error"
+    assert (
+        app.test_client()
+        .get("/f")
+        .get_json()["error"]
+        .startswith("Internal server error")
     )
 
 
