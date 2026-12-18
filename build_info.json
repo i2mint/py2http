@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-06T11:29:06Z",
+  "built_at": "2026-12-18T15:00:17Z",
   "package": {
     "name": "py2http",
-    "version": "0.1.79",
+    "version": "0.1.80",
     "display_name": "Py2http",
     "source": "setup.cfg"
   },
   "git": {
     "available": true,
-    "commit": "71bf10de64ea9345098de861fd1c966a8fd285ba",
-    "short_commit": "71bf10d",
+    "commit": "eba8c74b1cd7d590b9b73826407dad7cdca9409c",
+    "short_commit": "eba8c74",
     "branch": "master",
     "tags": [
-      "0.1.79"
+      "0.1.80"
     ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/py2http",
-    "commit_url": "https://github.com/i2mint/py2http/commit/71bf10de64ea9345098de861fd1c966a8fd285ba",
+    "commit_url": "https://github.com/i2mint/py2http/commit/eba8c74b1cd7d590b9b73826407dad7cdca9409c",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/py2http",
-    "sha": "6738692b876bf333befa4c708abdf0a946ee518e",
+    "sha": "848ce2375454f175ac69be2604ae03b494d6c645",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "47643871282",
-    "run_url": "https://github.com/i2mint/py2http/actions/runs/47643871282",
+    "run_id": "50321026399",
+    "run_url": "https://github.com/i2mint/py2http/actions/runs/50321026399",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -58,15 +58,15 @@
   },
   "site": {
     "modules_documented": 19,
-    "objects_documented": 81
+    "objects_documented": 84
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.79",
+    "latest": "0.1.80",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/py2http && cd py2http\ngit checkout 71bf10de64ea9345098de861fd1c966a8fd285ba\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/py2http && cd py2http\ngit checkout eba8c74b1cd7d590b9b73826407dad7cdca9409c\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

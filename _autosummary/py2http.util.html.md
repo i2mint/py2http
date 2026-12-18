@@ -151,7 +151,7 @@ Python lets a function with `**kwargs` receive a keyword that is also the name o
 a positional-only parameter (`Counter.update(iterable=3)`): such an optional
 parameter is left in `kwargs`; only required ones are bound by name.
 
-### py2http.util.deprecate(func=None, , msg=None)
+### py2http.util.deprecate(func=None, `*`, msg=None)
 
 Decorator to emit a DeprecationWarning when the decorated function is called.
 

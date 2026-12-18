@@ -32,7 +32,7 @@ NotImplementedError: The plugin <object object at ...> is Bottle-only...
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### py2http.flask_plugins.mk_auth_hook(plugins, , public_views, cors=False)
+### py2http.flask_plugins.mk_auth_hook(plugins, `*`, public_views, cors=False)
 
 A `before_request` function running `plugins` (outermost first, as under Bottle).
 

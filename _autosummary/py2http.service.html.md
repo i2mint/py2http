@@ -170,6 +170,6 @@ You can also generate the application first, then run it using this function.
     `py2http.default_configs:default_configs` for defaults and config.yaml for
     configuration documentation.
 
-### py2http.service.run_flask(app, , host, port, certfile=None, keyfile=None, \*\*\_)
+### py2http.service.run_flask(app, `*`, host, port, certfile=None, keyfile=None, \*\*\_)
 
 Run a Flask app with Flask’s own server (`server` does not apply to it).

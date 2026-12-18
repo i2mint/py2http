@@ -38,7 +38,7 @@ generator is measured when it is returned and again when that result finishes.
 |------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`OwnedObjStore`](#py2http.obj_dispatch.OwnedObjStore)(\*[, quota, max_owners])  | Objects kept per owner, with object and byte budgets.                                                                                            |
 
-### *class* py2http.obj_dispatch.LRUObjStore(, max_size=1000, on_evict=None)
+### *class* py2http.obj_dispatch.LRUObjStore(`*`, max_size=1000, on_evict=None)
 
 Bases: [`MutableMapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.MutableMapping)
 
@@ -73,7 +73,7 @@ client mints, an IP) lets one client create owners until others are evicted.
 
 alias of `Callable`[[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)], [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) | [`None`](https://docs.python.org/3/builtins/constants.html#None)]
 
-### *class* py2http.obj_dispatch.OwnedObjStore(, quota=100, max_owners=1000)
+### *class* py2http.obj_dispatch.OwnedObjStore(`*`, quota=100, max_owners=1000)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

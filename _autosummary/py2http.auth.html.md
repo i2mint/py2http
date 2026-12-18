@@ -42,7 +42,7 @@ marker class rather than a duck-typed method name, so that a plugin which merely
 some `authenticate` method (returning `False` to refuse, say) can’t be mistaken
 for one and let everything through.
 
-#### authenticate(authorization_header, , method, endpoint)
+#### authenticate(authorization_header, `*`, method, endpoint)
 
 The claims to put on the request, or `None`; `CredentialsRejected` refuses.
 
@@ -60,7 +60,7 @@ The token of an `Authorization: Bearer <token>` header, or `''`.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### py2http.auth.decode_jwt(token, secret, , algorithms, verify=True, decode_kwargs=None)
+### py2http.auth.decode_jwt(token, secret, `*`, algorithms, verify=True, decode_kwargs=None)
 
 The claims of `token`, or `CredentialsRejected` with a client-safe reason.
 
@@ -70,7 +70,7 @@ With `verify=False` neither the signature nor the claims (`exp`…) are checked.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### py2http.auth.jwt_algorithms(secret, , verify=True, algorithms=('HS256',), allow_mixed_algorithm_families=False)
+### py2http.auth.jwt_algorithms(secret, `*`, verify=True, algorithms=('HS256',), allow_mixed_algorithm_families=False)
 
 Validate a JWT verification setup, returning the algorithms as a list.
 
@@ -120,7 +120,7 @@ Whether the `given` credential equals `expected`, in constant time.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### py2http.auth.required_key(key, , name='api_key')
+### py2http.auth.required_key(key, `*`, name='api_key')
 
 `key`, refused when empty: an empty key would let a request with no
 `Authorization` header through.

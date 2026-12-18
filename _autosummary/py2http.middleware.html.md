@@ -11,7 +11,7 @@ plugins of `py2http.bottle_plugins`.
 |---------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`mk_superadmin_middleware`](#py2http.middleware.mk_superadmin_middleware)(secret)           | Make an aiohttp middleware that only lets through requests whose `Authorization` header is exactly `secret` (compared in constant time).         |
 
-### py2http.middleware.mk_jwt_middleware(secret, verify=True, , algorithms=('HS256',), public_routes=('ping', 'openapi'), allow_mixed_algorithm_families=False, decode_kwargs=None)
+### py2http.middleware.mk_jwt_middleware(secret, verify=True, `*`, algorithms=('HS256',), public_routes=('ping', 'openapi'), allow_mixed_algorithm_families=False, decode_kwargs=None)
 
 Make an aiohttp middleware that requires a valid `Authorization: Bearer`
 JWT on every request, and puts the decoded claims on `request.token`.

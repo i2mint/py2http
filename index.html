@@ -319,7 +319,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">framework=py2http.config.BOTTLE</span></code> The HTTP framework to use.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">input_mapper=py2http.default_configs.default_input_mapper</span></code> A function to map an HTTP request to a dict of input arguments.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">output_mapper=py2http.default_configs.default_output_mapper</span></code> A function to map the output of a function to an HTTP response.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">error_handler=py2http.default_configs.default_error_handler</span></code> A function to map an exception to an HTTP response.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">error_handler=py2http.default_configs.default_error_handler</span></code> A function to map an exception to an HTTP response. An unexpected error (500) answers “Internal server error (error id …)” and logs the exception under that id; set <code class="docutils literal notranslate"><span class="pre">PY2HTTP_EXPOSE_ERRORS=1</span></code> to send the exception text instead (development only).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">header_inputs={}</span></code> A dict of object properties in JSON schema format describing keys that should be excluded from request body definitions. These inputs are expected to be extracted from the request headers in the input mapper.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">host='localhost'</span></code> The hostname the server can be reached at, to include in the OpenAPI specification.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">port=3030</span></code> The TCP port to listen on.</p></li>
@@ -357,7 +357,7 @@
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-06 11:29 UTC from <a href="https://github.com/i2mint/py2http/commit/71bf10de64ea9345098de861fd1c966a8fd285ba">71bf10d</a> (master) · py2http 0.1.79 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-18 15:00 UTC from <a href="https://github.com/i2mint/py2http/commit/eba8c74b1cd7d590b9b73826407dad7cdca9409c">eba8c74</a> (master) · py2http 0.1.80 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
@@ -384,7 +384,7 @@ Otosense </p>
 </div>
 </footer>
 </div>
-<script src="_static/documentation_options.js?v=bcc08eff"></script>
+<script src="_static/documentation_options.js?v=4ea980d6"></script>
 <script src="_static/doctools.js?v=fd6eb6e6"></script>
 <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="_static/clipboard.min.js?v=a7894cd8"></script>

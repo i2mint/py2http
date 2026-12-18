@@ -46,7 +46,7 @@ Decorator tools for py2http.
 | [`ParamsSpecifier`](#py2http.decorators.ParamsSpecifier)([_annotations, \_names, ...])      | A tool to specify params (that is, lists of inspect.Parameter instances that are used in callable signatures.                                        |
 | [`ProposalJsonRespEncoder`](#py2http.decorators.ProposalJsonRespEncoder)(\*[, skipkeys, ...])       |                                                                                                                                                      |
 
-### *class* py2http.decorators.DecoParameter(name, kind, , default, annotation)
+### *class* py2http.decorators.DecoParameter(name, kind, `*`, default, annotation)
 
 Bases: [`Parameter`](https://docs.python.org/3/library/inspect.html#inspect.Parameter)
 
@@ -250,7 +250,7 @@ Traceback (most recent call last):
 TypeError: __new__() got an unexpected keyword argument 'real_arg'
 ```
 
-### *class* py2http.decorators.JsonRespEncoder(, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)
+### *class* py2http.decorators.JsonRespEncoder(`*`, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)
 
 Bases: [`JSONEncoder`](https://docs.python.org/3/library/json.html#json.JSONEncoder)
 
@@ -379,7 +379,7 @@ from it, and add a different kind of default
 <Signature (*, a='a different dflt', b: int = 'a different dflt', c: float = 0.0, d: str = 'hi')>
 ```
 
-### *class* py2http.decorators.ProposalJsonRespEncoder(, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)
+### *class* py2http.decorators.ProposalJsonRespEncoder(`*`, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, sort_keys=False, indent=None, separators=None, default=None)
 
 Bases: [`JSONEncoder`](https://docs.python.org/3/library/json.html#json.JSONEncoder)
 
@@ -453,7 +453,7 @@ But it can be useful to make attribute adder, and reuse when needed.
 
 Flatten a pipeline of calls into one function.
 
-### py2http.decorators.handle_binary_req(func, , loads=None)
+### py2http.decorators.handle_binary_req(func, `*`, loads=None)
 
 Make an input mapper that decodes a binary (octet-stream) request body.
 
@@ -473,7 +473,7 @@ Traceback (most recent call last):
 TypeError: handle_binary_req needs an explicit loads=... (bytes -> dict of inputs). ...
 ```
 
-### py2http.decorators.inject_methodized_funcs(cls=None, , funcs=(), instance_params=None, if_method_exists='raise')
+### py2http.decorators.inject_methodized_funcs(cls=None, `*`, funcs=(), instance_params=None, if_method_exists='raise')
 
 * **Parameters:**
   * **cls**
@@ -513,7 +513,7 @@ TypeError: handle_binary_req needs an explicit loads=... (bytes -> dict of input
 # C.g(y, x)
 # C.h(kwargs, c, x)
 
-### py2http.decorators.methodizer(func=None, , instance_params=())
+### py2http.decorators.methodizer(func=None, `*`, instance_params=())
 
 A decorator to get method versions of functions.
 
@@ -548,7 +548,7 @@ A decorator to get method versions of functions.
 >>> assert a.g(y=10) == 30
 ```
 
-### py2http.decorators.mk_flat(cls, method, , func_name='flat_func', cls_cache_key=None)
+### py2http.decorators.mk_flat(cls, method, `*`, func_name='flat_func', cls_cache_key=None)
 
 Flatten a simple cls->instance->method call pipeline into one function.
 
@@ -614,7 +614,7 @@ flat_func(x, z)
 
 Generator of transformed params.
 
-### py2http.decorators.replace_with_params(target=None, , , source=None, inplace=False)
+### py2http.decorators.replace_with_params(target=None, `/`, `*`, source=None, inplace=False)
 
 Will return a version of the target type that has params taken from source.
 Both target and source can be of the HasParams type, i.e.

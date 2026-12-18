@@ -9,4 +9,6 @@ py2http.constants
    .. autosummary::
    
       WWW_AUTHENTICATE_ENV_VAR
+      EXPOSE_ERRORS_ENV_VAR
+      OPAQUE_ERRORS_ENV_VAR
    

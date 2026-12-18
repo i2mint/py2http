@@ -30,7 +30,7 @@ way to document and expose your functions as HTTP endpoints.
 | `OpenApiExtractor`(openapi_spec[, func_to_path])   |    |
 |----------------------------------------------------|----|
 
-### py2http.openapi_utils.set_auth(openapi_spec, auth_type='jwt', , login_details=None)
+### py2http.openapi_utils.set_auth(openapi_spec, auth_type='jwt', `*`, login_details=None)
 
 * **Parameters:**
   * **openapi_spec** – An OpenAPI formatted server specification

@@ -139,8 +139,25 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#py2http.constants.WWW_AUTHENTICATE_ENV_VAR" title="py2http.constants.WWW_AUTHENTICATE_ENV_VAR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WWW_AUTHENTICATE_ENV_VAR</span></code></a></p></td>
 <td><p>Environment variable naming the challenge for a 401 a dispatched function raised (<code class="docutils literal notranslate"><span class="pre">AuthorizationError</span></code>); the deployment's auth decides it.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#py2http.constants.EXPOSE_ERRORS_ENV_VAR" title="py2http.constants.EXPOSE_ERRORS_ENV_VAR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EXPOSE_ERRORS_ENV_VAR</span></code></a></p></td>
+<td><p>Set (to anything non-empty) to send an unexpected error's text to the client in a 500 body.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#py2http.constants.OPAQUE_ERRORS_ENV_VAR" title="py2http.constants.OPAQUE_ERRORS_ENV_VAR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OPAQUE_ERRORS_ENV_VAR</span></code></a></p></td>
+<td><p>Legacy switch that forces the generic 500 message (now the default); still honoured.</p></td>
+</tr>
 </tbody>
 </table>
+<dl class="py data">
+<dt class="sig sig-object py" id="py2http.constants.EXPOSE_ERRORS_ENV_VAR">
+<span class="sig-prename descclassname"><span class="pre">py2http.constants.</span></span><span class="sig-name descname"><span class="pre">EXPOSE_ERRORS_ENV_VAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PY2HTTP_EXPOSE_ERRORS'</span></span><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#py2http.constants.EXPOSE_ERRORS_ENV_VAR" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#py2http.constants.EXPOSE_ERRORS_ENV_VAR'">¶</a></dt>
+<dd><p>Set (to anything non-empty) to send an unexpected error’s text to the client in a
+500 body. Off by default: exception text can carry paths, connection strings or data.</p>
+</dd></dl>
+<dl class="py data">
+<dt class="sig sig-object py" id="py2http.constants.OPAQUE_ERRORS_ENV_VAR">
+<span class="sig-prename descclassname"><span class="pre">py2http.constants.</span></span><span class="sig-name descname"><span class="pre">OPAQUE_ERRORS_ENV_VAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'OPAQUE_ERRORS'</span></span><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#py2http.constants.OPAQUE_ERRORS_ENV_VAR" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#py2http.constants.OPAQUE_ERRORS_ENV_VAR'">¶</a></dt>
+<dd><p>Legacy switch that forces the generic 500 message (now the default); still honoured.</p>
+</dd></dl>
 <dl class="py data">
 <dt class="sig sig-object py" id="py2http.constants.WWW_AUTHENTICATE_ENV_VAR">
 <span class="sig-prename descclassname"><span class="pre">py2http.constants.</span></span><span class="sig-name descname"><span class="pre">WWW_AUTHENTICATE_ENV_VAR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PY2HTTP_WWW_AUTHENTICATE'</span></span><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#py2http.constants.WWW_AUTHENTICATE_ENV_VAR" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#py2http.constants.WWW_AUTHENTICATE_ENV_VAR'">¶</a></dt>
@@ -151,6 +168,8 @@
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
+<li><a :data-current="activeSection === '#py2http.constants.EXPOSE_ERRORS_ENV_VAR'" class="reference internal" href="#py2http.constants.EXPOSE_ERRORS_ENV_VAR"><code class="docutils literal notranslate"><span class="pre">EXPOSE_ERRORS_ENV_VAR</span></code></a></li>
+<li><a :data-current="activeSection === '#py2http.constants.OPAQUE_ERRORS_ENV_VAR'" class="reference internal" href="#py2http.constants.OPAQUE_ERRORS_ENV_VAR"><code class="docutils literal notranslate"><span class="pre">OPAQUE_ERRORS_ENV_VAR</span></code></a></li>
 <li><a :data-current="activeSection === '#py2http.constants.WWW_AUTHENTICATE_ENV_VAR'" class="reference internal" href="#py2http.constants.WWW_AUTHENTICATE_ENV_VAR"><code class="docutils literal notranslate"><span class="pre">WWW_AUTHENTICATE_ENV_VAR</span></code></a></li>
 </ul>
 </div>
@@ -167,7 +186,7 @@ Otosense </p>
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=bcc08eff"></script>
+<script src="../_static/documentation_options.js?v=4ea980d6"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
