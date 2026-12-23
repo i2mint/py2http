@@ -244,7 +244,7 @@ def mk_output_schema_from_func(func):
 
 
 def validate_input(raw_input: Any, schema: dict):
-    def _validate_dict(input_value: dict, schema: dict, root_path: str):
+    def _validate_dict(input_value: dict, schema: dict, root_path: str, required=()):
         for param_name, spec in schema.items():
             param_path = f"{root_path}.{param_name}" if root_path else param_name
             if not isinstance(spec, dict):
@@ -254,7 +254,9 @@ def validate_input(raw_input: Any, schema: dict):
             if param_name in input_value:
                 param = input_value[param_name]
                 _validate_input(param, spec, param_path)
-            elif spec.get("required", False) and "default" not in spec:
+            elif (
+                param_name in required or spec.get("required") is True
+            ) and "default" not in spec:
                 errors.append(f'Parameter "{param_path}" is missing.')
 
     def _validate_input(param, spec, param_path):
@@ -270,7 +272,9 @@ def validate_input(raw_input: Any, schema: dict):
             for i, element in enumerate(param):
                 _validate_input(element, spec["items"], f"{param_path}[{i}]")
         elif param_type == dict and "properties" in spec:
-            _validate_dict(param, spec["properties"], param_path)
+            _validate_dict(
+                param, spec["properties"], param_path, spec.get("required", ())
+            )
 
     errors = []
     _validate_input(raw_input, schema, "")
