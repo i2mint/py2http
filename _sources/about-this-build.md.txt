@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-18 15:00 UTC** from commit <a href="https://github.com/i2mint/py2http/commit/eba8c74b1cd7d590b9b73826407dad7cdca9409c"><code>eba8c74</code></a> on branch <code>master</code>, for **py2http 0.1.80** (from <code>setup.cfg</code>).
+This documentation was built on **2026-12-23 15:13 UTC** from commit <a href="https://github.com/i2mint/py2http/commit/60cd3cc6f598523ce2d0089bb2b390b1265124c3"><code>60cd3cc</code></a> on branch <code>master</code>, for **py2http 0.1.81** (from <code>setup.cfg</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,9 +15,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/py2http/commit/eba8c74b1cd7d590b9b73826407dad7cdca9409c"><code>eba8c74b1cd7d590b9b73826407dad7cdca9409c</code></a> |
+| Commit | <a href="https://github.com/i2mint/py2http/commit/60cd3cc6f598523ce2d0089bb2b390b1265124c3"><code>60cd3cc6f598523ce2d0089bb2b390b1265124c3</code></a> |
 | Branch | <code>master</code> |
-| Tags at this commit | <code>0.1.80</code> |
+| Tags at this commit | <code>0.1.81</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/i2mint/py2http</code> |
 
@@ -26,9 +26,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/py2http</code> |
-| Run | <a href="https://github.com/i2mint/py2http/actions/runs/50321026399">50321026399</a> |
+| Run | <a href="https://github.com/i2mint/py2http/actions/runs/51365216006">51365216006</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>848ce2375454f175ac69be2604ae03b494d6c645</code> (in the history of the built commit) |
+| Event commit | <code>7583396c248244ba64411f93dde6a990797eb5f6</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -53,13 +53,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/py2http/0.1.80/">0.1.80</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/py2http/0.1.81/">0.1.81</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/py2http && cd py2http
-git checkout eba8c74b1cd7d590b9b73826407dad7cdca9409c
+git checkout 60cd3cc6f598523ce2d0089bb2b390b1265124c3
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

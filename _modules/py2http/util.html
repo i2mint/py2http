@@ -751,37 +751,53 @@
 </span><span id="line-536"><span class="sd">    (1, 2)</span>
 </span><span id="line-537">
 </span><span id="line-538"><span class="sd">    A positional-only argument that is neither required to be given nor given takes its</span>
-</span><span id="line-539"><span class="sd">    default; a missing required one is an ``InputError`` (a client error), not a</span>
-</span><span id="line-540"><span class="sd">    ``TypeError``. A callable whose signature can't be read gets ``**kwargs`` as is.</span>
-</span><span id="line-541">
-</span><span id="line-542"><span class="sd">    Python lets a function with ``**kwargs`` receive a keyword that is also the name of</span>
-</span><span id="line-543"><span class="sd">    a positional-only parameter (``Counter.update(iterable=3)``): such an optional</span>
-</span><span id="line-544"><span class="sd">    parameter is left in ``kwargs``; only required ones are bound by name.</span>
-</span><span id="line-545"><span class="sd">    """</span>
-</span><span id="line-546">    <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span> <span class="ow">or</span> <span class="p">{})</span>
-</span><span id="line-547">    <span class="n">sig</span> <span class="o">=</span> <span class="n">_signature_or_none</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-</span><span id="line-548">    <span class="k">if</span> <span class="n">sig</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-549">        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-</span><span id="line-550">    <span class="n">params</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
-</span><span id="line-551">    <span class="n">takes_any_keyword</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_KEYWORD</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">params</span><span class="p">)</span>
-</span><span id="line-552">    <span class="n">values</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="line-553">    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">params</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="p">:]:</span>
-</span><span id="line-554">        <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">:</span>
-</span><span id="line-555">            <span class="k">break</span>
-</span><span id="line-556">        <span class="n">required</span> <span class="o">=</span> <span class="n">param</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="n">param</span><span class="o">.</span><span class="n">empty</span>
-</span><span id="line-557">        <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="p">(</span><span class="n">required</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">takes_any_keyword</span><span class="p">):</span>
-</span><span id="line-558">            <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
-</span><span id="line-559">        <span class="k">else</span><span class="p">:</span>
-</span><span id="line-560">            <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_REQUIRED</span> <span class="k">if</span> <span class="n">required</span> <span class="k">else</span> <span class="n">_MISSING</span><span class="p">)</span>
-</span><span id="line-561">    <span class="k">while</span> <span class="n">values</span> <span class="ow">and</span> <span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="n">_MISSING</span><span class="p">:</span>  <span class="c1"># trailing optionals: leave to the callee</span>
-</span><span id="line-562">        <span class="n">values</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-</span><span id="line-563">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
-</span><span id="line-564">        <span class="n">param</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">+</span> <span class="n">i</span><span class="p">]</span>
-</span><span id="line-565">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">_REQUIRED</span><span class="p">:</span>
-</span><span id="line-566">            <span class="k">raise</span> <span class="n">InputError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing argument: </span><span class="si">{</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="line-567">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">_MISSING</span><span class="p">:</span>  <span class="c1"># an optional one before a given one: its default</span>
-</span><span id="line-568">            <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">param</span><span class="o">.</span><span class="n">default</span>
-</span><span id="line-569">    <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+</span><span id="line-539"><span class="sd">    default; a missing required argument, or an unknown one, is an ``InputError`` (a</span>
+</span><span id="line-540"><span class="sd">    client error) naming it, not a ``TypeError``. A callable whose signature can't be</span>
+</span><span id="line-541"><span class="sd">    read gets ``**kwargs`` as is.</span>
+</span><span id="line-542">
+</span><span id="line-543"><span class="sd">    &gt;&gt;&gt; call_with_inputs(lambda a, b=0: a + b, kwargs={"b": 1})</span>
+</span><span id="line-544"><span class="sd">    Traceback (most recent call last):</span>
+</span><span id="line-545"><span class="sd">      ...</span>
+</span><span id="line-546"><span class="sd">    i2.errors.InputError: Bad arguments: missing a required argument: 'a'</span>
+</span><span id="line-547">
+</span><span id="line-548"><span class="sd">    Python lets a function with ``**kwargs`` receive a keyword that is also the name of</span>
+</span><span id="line-549"><span class="sd">    a positional-only parameter (``Counter.update(iterable=3)``): such an optional</span>
+</span><span id="line-550"><span class="sd">    parameter is left in ``kwargs``; only required ones are bound by name.</span>
+</span><span id="line-551"><span class="sd">    """</span>
+</span><span id="line-552">    <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">args</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kwargs</span> <span class="ow">or</span> <span class="p">{})</span>
+</span><span id="line-553">    <span class="n">sig</span> <span class="o">=</span> <span class="n">_signature_or_none</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span id="line-554">    <span class="k">if</span> <span class="n">sig</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-555">        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="line-556">    <span class="n">params</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+</span><span id="line-557">    <span class="n">takes_any_keyword</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">VAR_KEYWORD</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">params</span><span class="p">)</span>
+</span><span id="line-558">    <span class="n">values</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="line-559">    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">params</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="p">:]:</span>
+</span><span id="line-560">        <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_ONLY</span><span class="p">:</span>
+</span><span id="line-561">            <span class="k">break</span>
+</span><span id="line-562">        <span class="n">required</span> <span class="o">=</span> <span class="n">param</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="n">param</span><span class="o">.</span><span class="n">empty</span>
+</span><span id="line-563">        <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">kwargs</span> <span class="ow">and</span> <span class="p">(</span><span class="n">required</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">takes_any_keyword</span><span class="p">):</span>
+</span><span id="line-564">            <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+</span><span id="line-565">        <span class="k">else</span><span class="p">:</span>
+</span><span id="line-566">            <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_REQUIRED</span> <span class="k">if</span> <span class="n">required</span> <span class="k">else</span> <span class="n">_MISSING</span><span class="p">)</span>
+</span><span id="line-567">    <span class="k">while</span> <span class="n">values</span> <span class="ow">and</span> <span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="n">_MISSING</span><span class="p">:</span>  <span class="c1"># trailing optionals: leave to the callee</span>
+</span><span id="line-568">        <span class="n">values</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span><span id="line-569">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+</span><span id="line-570">        <span class="n">param</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">)</span> <span class="o">+</span> <span class="n">i</span><span class="p">]</span>
+</span><span id="line-571">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">_REQUIRED</span><span class="p">:</span>
+</span><span id="line-572">            <span class="k">raise</span> <span class="n">InputError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing argument: </span><span class="si">{</span><span class="n">param</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-573">        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="n">_MISSING</span><span class="p">:</span>  <span class="c1"># an optional one before a given one: its default</span>
+</span><span id="line-574">            <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">param</span><span class="o">.</span><span class="n">default</span>
+</span><span id="line-575">    <span class="k">try</span><span class="p">:</span>
+</span><span id="line-576">        <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="line-577">    <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span id="line-578">        <span class="c1"># a missing or unknown argument is the client's error, not a server one; only</span>
+</span><span id="line-579">        <span class="c1"># checked after a failure, so a callable accepting more than its signature</span>
+</span><span id="line-580">        <span class="c1"># says (a decorator adding a keyword) keeps working</span>
+</span><span id="line-581">        <span class="k">try</span><span class="p">:</span>
+</span><span id="line-582">            <span class="n">sig</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span id="line-583">        <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">bind_error</span><span class="p">:</span>
+</span><span id="line-584">            <span class="k">raise</span> <span class="n">InputError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Bad arguments: </span><span class="si">{</span><span class="n">bind_error</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+</span><span id="line-585">        <span class="k">raise</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -798,7 +814,7 @@ Otosense&nbsp;</p>
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=4ea980d6"></script>
+    <script src="../../_static/documentation_options.js?v=ead104cf"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

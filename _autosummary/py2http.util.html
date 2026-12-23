@@ -291,8 +291,15 @@ only supply by name (i2mint/py2http#14).</p>
 </span></code></pre></div>
 </div>
 <p>A positional-only argument that is neither required to be given nor given takes its
-default; a missing required one is an <code class="docutils literal notranslate"><span class="pre">InputError</span></code> (a client error), not a
-<code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. A callable whose signature can’t be read gets <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> as is.</p>
+default; a missing required argument, or an unknown one, is an <code class="docutils literal notranslate"><span class="pre">InputError</span></code> (a
+client error) naming it, not a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. A callable whose signature can’t be
+read gets <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> as is.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="gp">&gt;&gt;&gt; </span><span class="n">call_with_inputs</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">0</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"b"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+</span><span id="line-2"><span class="gt">Traceback (most recent call last):</span>
+</span><span id="line-3"><span class="w">  </span><span class="c">...</span>
+</span><span id="line-4"><span class="gr">i2.errors.InputError</span>: <span class="n">Bad arguments: missing a required argument: 'a'</span>
+</span></code></pre></div>
+</div>
 <p>Python lets a function with <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> receive a keyword that is also the name of
 a positional-only parameter (<code class="docutils literal notranslate"><span class="pre">Counter.update(iterable=3)</span></code>): such an optional
 parameter is left in <code class="docutils literal notranslate"><span class="pre">kwargs</span></code>; only required ones are bound by name.</p>
@@ -483,7 +490,7 @@ Otosense </p>
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=4ea980d6"></script>
+<script src="../_static/documentation_options.js?v=ead104cf"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
