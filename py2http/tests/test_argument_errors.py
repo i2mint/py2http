@@ -1,5 +1,7 @@
 """A call with a missing or an unknown argument is the client's error: 400, naming it."""
 
+import sys
+
 from py2http import mk_app
 from py2http.schema_tools import mk_input_schema_from_func, validate_input
 from py2http.tests.utils_for_testing import call_wsgi
@@ -59,13 +61,11 @@ def test_a_callable_accepting_more_than_its_signature_still_works():
     assert call_with_inputs(deco(add), kwargs={"a": 1, "verbose": True}) == (1.0, True)
 
 
+@pytest.mark.skipif(
+    sys.version_info < (3, 11), reason="typing.NotRequired is new in Python 3.11"
+)
 def test_nested_typed_dict_not_required_key_may_be_missing():
-    from typing import TypedDict
-
-    try:
-        from typing import NotRequired
-    except ImportError:  # Python 3.10
-        NotRequired = pytest.importorskip("typing_extensions").NotRequired
+    from typing import NotRequired, TypedDict
 
     class Point(TypedDict):
         a: int

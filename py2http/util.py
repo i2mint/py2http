@@ -574,12 +574,12 @@ def call_with_inputs(func: Callable, args: Iterable = (), kwargs: dict = None):
             values[i] = param.default
     try:
         return func(*args, *values, **kwargs)
-    except TypeError:
+    except TypeError as error:
         # a missing or unknown argument is the client's error, not a server one; only
         # checked after a failure, so a callable accepting more than its signature
         # says (a decorator adding a keyword) keeps working
         try:
             sig.bind(*args, *values, **kwargs)
         except TypeError as bind_error:
-            raise InputError(f"Bad arguments: {bind_error}") from None
+            raise InputError(f"Bad arguments: {bind_error}") from error
         raise
