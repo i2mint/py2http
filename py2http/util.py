@@ -536,8 +536,14 @@ def call_with_inputs(func: Callable, args: Iterable = (), kwargs: dict = None):
     (1, 2)
 
     A positional-only argument that is neither required to be given nor given takes its
-    default; a missing required one is an ``InputError`` (a client error), not a
-    ``TypeError``. A callable whose signature can't be read gets ``**kwargs`` as is.
+    default; a missing required argument, or an unknown one, is an ``InputError`` (a
+    client error) naming it, not a ``TypeError``. A callable whose signature can't be
+    read gets ``**kwargs`` as is.
+
+    >>> call_with_inputs(lambda a, b=0: a + b, kwargs={"b": 1})
+    Traceback (most recent call last):
+      ...
+    i2.errors.InputError: Bad arguments: missing a required argument: 'a'
 
     Python lets a function with ``**kwargs`` receive a keyword that is also the name of
     a positional-only parameter (``Counter.update(iterable=3)``): such an optional
@@ -566,4 +572,14 @@ def call_with_inputs(func: Callable, args: Iterable = (), kwargs: dict = None):
             raise InputError(f"Missing argument: {param.name!r}")
         if value is _MISSING:  # an optional one before a given one: its default
             values[i] = param.default
-    return func(*args, *values, **kwargs)
+    try:
+        return func(*args, *values, **kwargs)
+    except TypeError as error:
+        # a missing or unknown argument is the client's error, not a server one; only
+        # checked after a failure, so a callable accepting more than its signature
+        # says (a decorator adding a keyword) keeps working
+        try:
+            sig.bind(*args, *values, **kwargs)
+        except TypeError as bind_error:
+            raise InputError(f"Bad arguments: {bind_error}") from error
+        raise
