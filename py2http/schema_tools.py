@@ -54,6 +54,8 @@ JSON_TYPES = [list, str, int, float, dict, bool]
 
 def mk_sub_dict_schema_from_typed_dict(typed_dict):
     total = getattr(typed_dict, "__total__", False)
+    # __required_keys__ also knows Required[...] / NotRequired[...] keys
+    required_keys = getattr(typed_dict, "__required_keys__", None)
     required_properties = []
 
     def set_property(key, value):
@@ -61,7 +63,8 @@ def mk_sub_dict_schema_from_typed_dict(typed_dict):
         if getattr(value, "__origin__", None) == Union:
             optional = type(None) in value.__args__
             value = [x for x in value.__args__ if type(None) != x][0]
-        if total and not optional:
+        is_required = total if required_keys is None else key in required_keys
+        if is_required and not optional:
             required_properties.append(key)
         if value in JSON_TYPES:
             properties[key]["type"] = value
@@ -272,9 +275,10 @@ def validate_input(raw_input: Any, schema: dict):
             for i, element in enumerate(param):
                 _validate_input(element, spec["items"], f"{param_path}[{i}]")
         elif param_type == dict and "properties" in spec:
-            _validate_dict(
-                param, spec["properties"], param_path, spec.get("required", ())
-            )
+            required = spec.get("required", ())
+            if not isinstance(required, (list, tuple, set)):
+                required = ()  # an old-style ``"required": True`` on the field itself
+            _validate_dict(param, spec["properties"], param_path, required)
 
     errors = []
     _validate_input(raw_input, schema, "")

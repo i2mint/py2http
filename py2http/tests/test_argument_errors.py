@@ -42,3 +42,49 @@ def test_validate_input_reads_the_required_list_of_the_schema():
     with pytest.raises(InputError, match='"a" is missing'):
         validate_input({"b": 2.0}, schema)
     validate_input({"a": 1}, schema)
+
+
+def test_a_callable_accepting_more_than_its_signature_still_works():
+    from functools import wraps
+
+    from py2http.util import call_with_inputs
+
+    def deco(func):
+        @wraps(func)
+        def wrapper(*args, verbose=False, **kwargs):
+            return func(*args, **kwargs), verbose
+
+        return wrapper
+
+    assert call_with_inputs(deco(add), kwargs={"a": 1, "verbose": True}) == (1.0, True)
+
+
+def test_nested_typed_dict_not_required_key_may_be_missing():
+    from typing import TypedDict
+
+    try:
+        from typing import NotRequired
+    except ImportError:  # Python 3.10
+        NotRequired = pytest.importorskip("typing_extensions").NotRequired
+
+    class Point(TypedDict):
+        a: int
+        b: NotRequired[int]
+
+    def f(p: Point):
+        return p
+
+    schema = mk_input_schema_from_func(f)
+    validate_input({"p": {"a": 1}}, schema)
+    with pytest.raises(InputError, match='"p.a" is missing'):
+        validate_input({"p": {"b": 1}}, schema)
+
+
+def test_old_style_boolean_required_on_an_object_field_does_not_crash():
+    schema = {
+        "type": dict,
+        "properties": {
+            "p": {"type": dict, "required": True, "properties": {"x": {"type": int}}}
+        },
+    }
+    validate_input({"p": {}}, schema)
